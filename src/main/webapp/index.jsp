@@ -6,9 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- CSS -->
-	<link rel="stylesheet" href="css/bootstrap.css">
-	<link rel="stylesheet" href="css/all.css">
-	<link rel="stylesheet" href="css/estilo.css">
+	<link rel="stylesheet" href="css/bootstrap-css/bootstrap.css" />
+	<link rel="stylesheet" href="css/styles.css" />
 
     <!-- JS -->
 	<script src="js/bootstrap.bundle.js"></script>
@@ -22,11 +21,13 @@
 
 <header>
 
-    <%@ include="menu.jsp" %>
+    <%@ include file="menu.jsp" %>
 
 </header>
 
 <body>
-    
+
+    <h1>Hello World</h1>
+
 </body>
 </html>
