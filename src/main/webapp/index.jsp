@@ -6,10 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- CSS -->
-    <link type="stylesheet" href="css/styles.css" />
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<link rel="stylesheet" href="css/all.css">
+	<link rel="stylesheet" href="css/estilo.css">
 
     <!-- JS -->
-    <script src="js/scripts.js"></script>
+	<script src="js/bootstrap.bundle.js"></script>
+
+	<!-- Favicon -->
+	<!-- <link rel="shortcut icon" href="" type="image/x-icon"> -->
 
     <title>Restaurante Delivery</title>
 
