@@ -5,5 +5,5 @@ package com.tudiminas.service;
  * Alter the path acording to the machine.
  */
 public class WebConstant {
-        public static final String BASE_PATH = "/com/tudiminas/connection";
+        public static final String BASE_PATH = "/com/tudiminas/controller";
 }

@@ -11,7 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("com/tudiminas/controller/FornecedorController")
+@WebServlet("/FornecedorController")
 public class FornecedorController extends HttpServlet {
 
     String id_fornecedor;

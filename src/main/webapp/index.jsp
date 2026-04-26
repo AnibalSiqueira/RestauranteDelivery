@@ -12,22 +12,34 @@
     <!-- JS -->
 	<script src="js/bootstrap.bundle.js"></script>
 
-	<!-- Favicon -->
-	<!-- <link rel="shortcut icon" href="" type="image/x-icon"> -->
-
     <title>Restaurante Delivery</title>
+
+    <!-- Favicon -->
+	<link rel="icon" type="image/svg+xml" href="images/tudiminas_icon.svg" />
 
 </head>
 
-<header>
-
-    <%@ include file="menu.jsp" %>
-
-</header>
-
 <body>
 
-    <h1>Hello World</h1>
+    <div class="login-window">
+        <div class="left-panel">
+            <div class="left-content">
+                <img
+                src="images/tudiminas_icon.svg"
+                alt="A ceramic pot with a open lid"
+                />
+
+                <h1>TUDIMINAS</h1>
+                <h3>Cozinha Mineira</h3>
+
+                <div class="line"></div>
+
+                <h2>O sabor de Minas Gerais,</h2>
+                <h2>direto na sua mesa.</h2>
+
+            </div>
+        </div>
+    </div>
 
 </body>
 </html>

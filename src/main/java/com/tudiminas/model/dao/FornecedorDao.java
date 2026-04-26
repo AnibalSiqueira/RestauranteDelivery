@@ -29,7 +29,7 @@ public class FornecedorDao extends GenericDAO<Fornecedor> {
 
     public List<Fornecedor> buscarTodosFornecedores() {
         String sql = "SELECT * FROM tb_fornecedor";
-        this.buscarTodos(sql, new FornecedorRowMapper);
+        return this.buscarTodos(sql, new FornecedorRowMapper());
     }
 
     public static class FornecedorRowMapper implements RowMapper<Fornecedor> {
