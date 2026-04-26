@@ -15,7 +15,7 @@ import java.util.List;
 public class FornecedorController extends HttpServlet {
 
     String id_fornecedor;
-    String cnpj_fornecedor;
+    String cnpj_fornecedor; .sr
     String razao_social_fornecedor;
     String nome_fantasia_fornecedor;
     String endereco_fornecedor;
