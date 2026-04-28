@@ -78,3 +78,8 @@ body {
     margin-top: 0.667rem;
     margin-bottom: 1rem;
 }
+
+.right-panel {
+    width: 55%;
+    height: 100%;   
+}

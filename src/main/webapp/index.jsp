@@ -39,6 +39,25 @@
 
             </div>
         </div>
+        <div class="right-panel">
+            <form>
+                <div class="mb-3">
+                    <label for="" class="form-label">Usuário</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        name=""
+                        id=""
+                        aria-describedby="helpId"
+                        placeholder=""
+                    />
+                    <small id="helpId" class="form-text text-body-secondary"
+                        >Help text</small
+                    >
+                </div>
+                
+            </form>
+        </div>
     </div>
 
 </body>

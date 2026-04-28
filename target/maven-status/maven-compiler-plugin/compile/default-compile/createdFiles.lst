@@ -1,0 +1,4 @@
+com\tudiminas\model\dao\IngredienteDao.class
+com\tudiminas\controller\IngredienteController.class
+com\tudiminas\model\dao\IngredienteDao$IngredienteRowMapper.class
+com\tudiminas\model\entity\Ingrediente.class

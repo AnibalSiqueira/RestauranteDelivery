@@ -15,7 +15,7 @@ import java.util.List;
 public class FornecedorController extends HttpServlet {
 
     String id_fornecedor;
-    String cnpj_fornecedor; .sr
+    String cnpj_fornecedor;
     String razao_social_fornecedor;
     String nome_fantasia_fornecedor;
     String endereco_fornecedor;
@@ -70,8 +70,7 @@ public class FornecedorController extends HttpServlet {
                 default:
                     throw new IllegalArgumentException("Opção Inválida: " + opcao);
             }
-
-    } catch (NumberFormatException NFE) {
+        } catch (NumberFormatException NFE) {
             rp.getWriter().println("Erro: " + NFE.getMessage());
         } catch (IllegalArgumentException IAE) {
             rp.getWriter().println("Erro: " + IAE.getMessage());
@@ -149,15 +148,19 @@ public class FornecedorController extends HttpServlet {
 
     protected void cancelar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         request.setAttribute("opcao", "cadastrar");
-        request.setAttribute("codigoCidade", "0");
-        request.setAttribute("nomeCidade", "");
-        request.setAttribute("ufCidade", "");
+        request.setAttribute("cnpj_fornecedor", "");
+        request.setAttribute("razao_social_fornecedor", "");
+        request.setAttribute("nome_fantasia_fornecedor", "");
+        request.setAttribute("endereco_fornecedor", "");
+        request.setAttribute("telefone_fornecedor", "");
+        request.setAttribute("email_fornecedor", "");
+        request.setAttribute("ativo", "1");
         this.encaminharPagina(request, response);
     }
 
     protected void encaminharPagina(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        List<Fornecedor> listaCidade = this.objFornecedorDao.buscarTodosFornecedores();
-        request.setAttribute("listaCidade", listaCidade);
+        List<Fornecedor> listaFornecedor = this.objFornecedorDao.buscarTodosFornecedores();
+        request.setAttribute("listaFornecedor", listaFornecedor);
         RequestDispatcher dispatcher = request.getRequestDispatcher("/CadastroFornecedor.jsp");
         dispatcher.forward(request, response);
     }

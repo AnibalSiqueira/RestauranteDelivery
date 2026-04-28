@@ -27,12 +27,14 @@ public class FornecedorDao extends GenericDAO<Fornecedor> {
         return (Fornecedor) this.buscarPorId(sql, new FornecedorRowMapper(), new Object[]{id});
     }
 
-    public List<Fornecedor> buscarTodosFornecedores() {
+    public List<Fornecedor>
+    buscarTodosFornecedores() {
         String sql = "SELECT * FROM tb_fornecedor";
         return this.buscarTodos(sql, new FornecedorRowMapper());
     }
 
     public static class FornecedorRowMapper implements RowMapper<Fornecedor> {
+        @Override
         public Fornecedor mapRow(ResultSet rs) throws SQLException {
             Fornecedor f = new Fornecedor();
 
@@ -46,7 +48,6 @@ public class FornecedorDao extends GenericDAO<Fornecedor> {
             f.setAtivo(rs.getBoolean("ativo"));
 
             return f;
-
         }
     }
 

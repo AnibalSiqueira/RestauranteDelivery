@@ -1,11 +1,14 @@
 C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\controller\ComprasController.java
 C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\controller\FornecedorController.java
+C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\controller\IngredienteController.java
 C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\model\dao\ConnectionFactory.java
 C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\model\dao\FornecedorDao.java
 C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\model\dao\GenericDAO.java
+C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\model\dao\IngredienteDao.java
 C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\model\dao\RowMapper.java
 C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\model\entity\Compras.java
 C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\model\entity\Fornecedor.java
+C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\model\entity\Ingrediente.java
 C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\service\ConfigListener.java
 C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\service\ConverteDate.java
 C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\src\main\java\com\tudiminas\service\WebConstant.java
