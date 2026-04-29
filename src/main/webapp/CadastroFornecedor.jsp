@@ -7,7 +7,9 @@
         <title>Cadastro Cidade</title>
     </head>
 
-    <%@include file="menu.jsp" %>
+    <header>
+        <%@include file="menu.jsp" %>
+    </header>
     <body>
         <h1>Cadastro Cidade</h1>
         <form name="cadastro" method="get" action="${pageContext.request.contextPath}${URL_BASE}/CidadeControlador">

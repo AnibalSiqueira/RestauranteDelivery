@@ -72,7 +72,7 @@ public class IngredienteController extends HttpServlet {
         } catch (IllegalArgumentException IAE) {
             rp.getWriter().println("Erro: " + IAE.getMessage());
         }
-    }
+    }   
 
     protected void cadastrar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         this.objIngrediente.setNome_ingredienet(this.nome_ingrediente);

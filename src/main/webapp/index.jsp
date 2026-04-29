@@ -1,3 +1,4 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -40,23 +41,35 @@
             </div>
         </div>
         <div class="right-panel">
-            <form>
-                <div class="mb-3">
-                    <label for="" class="form-label">Usuário</label>
-                    <input
-                        type="text"
-                        class="form-control"
-                        name=""
-                        id=""
-                        aria-describedby="helpId"
-                        placeholder=""
-                    />
-                    <small id="helpId" class="form-text text-body-secondary"
-                        >Help text</small
-                    >
-                </div>
-                
-            </form>
+            <div class="right-content">
+                <h1>Bem-vindo de volta</h1>
+                <h3>Entre na sua conta para continuar</h3>
+                <form class="auth-form">
+                    <div class="input-text">
+                        <label for="username" class="form-label">Usuário</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            name="username"
+                            id=""
+                            aria-describedby="helpId"
+                            placeholder="Rogerio"
+                        />
+                    </div>
+                    <div class="right-line"></div>
+                    <div class="input-text">                        
+                        <label for="passwd" class="form-label">Senha</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            name="passwd"
+                            id=""
+                            aria-describedby="helpId"
+                            placeholder="123456"
+                        />
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
