@@ -1,0 +1,11 @@
+@import url(styles.css);
+
+/* Start left-panel */
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--dark-orange);
+    width: 20%;
+    padding-left: 5%;
+    height: 100vh;
+}

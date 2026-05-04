@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project name="maven-antrun-" default="main">
   <target name="main">
-    <copy file="C:\Users\Anibal\IntelliJ Projects\RestauranteDelivery\target/Restaurante.war" todir="C:\Users\Anibal\Payara Community - 7.2026.4\glassfish\domains\domain1\autodeploy" />
+    <exec executable="cp">
+      <arg value="/home/loki/Documentos/RestauranteDelivery/target/Restaurante.war" />
+      <arg value="/opt/glassfish/glassfish/domains/domain1/autodeploy/" />
+    </exec>
     <echo message="Deployed! http://localhost:8080/Restaurante" />
   </target>
 </project>

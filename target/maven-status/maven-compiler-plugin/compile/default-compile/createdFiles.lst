@@ -1,4 +1,4 @@
-com\tudiminas\model\dao\IngredienteDao.class
-com\tudiminas\controller\IngredienteController.class
-com\tudiminas\model\dao\IngredienteDao$IngredienteRowMapper.class
-com\tudiminas\model\entity\Ingrediente.class
+com/tudiminas/model/dao/PedidoDao.class
+com/tudiminas/model/dao/PedidoDao$PedidoRowMapper.class
+com/tudiminas/model/entity/Pedido.class
+com/tudiminas/controller/PedidoController.class

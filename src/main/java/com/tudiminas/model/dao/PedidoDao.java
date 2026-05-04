@@ -17,7 +17,7 @@ public class PedidoDao extends GenericDAO<Pedido> {
         this.save(sql, new Object[]{objPedido.getData_hora_pedido(),objPedido.getNome_cliente(),objPedido.getPlataforma_pedido(),objPedido.getTelefone_cliente(),objPedido.getEndereco_entrega(),objPedido.getStatus_pedido(),objPedido.getValor_total(),objPedido.getForma_pagamento(),objPedido.getObservacao(),objPedido.getId_pedido()});
     }
 
-    public void excluirFornecedor(Pedido objPedido) {
+    public void excluirPedido(Pedido objPedido) {
         String sql = "DELETE FROM tb_pedido WHERE id_pedido=?";
         this.save(sql, new Object[]{objPedido.getId_pedido()});
     }

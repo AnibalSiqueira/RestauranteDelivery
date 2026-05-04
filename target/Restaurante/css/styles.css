@@ -3,6 +3,7 @@
     --dark-gray: rgb(56, 56, 56);
     --orange: rgb(195, 74, 27);
     --light-orange: rgb(215, 137, 106);
+    --dark-orange: rgb(162, 46, 0);
     --shadow: rgb(18, 18, 18);
     --black: rgb(10, 10, 10);
     --white: rgb(235, 254, 255);
@@ -12,131 +13,18 @@
 /* Start body */
 body {
     background-color: var(--gray);
-    display: flex;
-    align-items: center; /* Vertical */
-    justify-content: center; /* Horizontal*/
     width: 100%;
     height: 100vh;
 }
 
-/* Start login window */
-.login-window {
-    width: 50%;
-    height: 70%;
-    background-color: var(--dark-gray);
-    border-radius: 1.25rem;
-    box-shadow: 0rem 0rem 0.813rem 0.188rem var(--shadow);
-    display: flex;
-    justify-content: flex-start;
+/* Start menu*/
+.menu {
+    height: auto;
+    background-color: var(--dark-orange);
+    font-size: 1.667rem;
 }
 
-
-/* Left side*/
-.left-panel {
-    background-color: var(--orange);
-    width: 45%;
-    height: 100%;
-    border-top-left-radius: 1.25rem;
-    border-bottom-left-radius: 1.25rem;
-    display: flex;
-    justify-content: center;
-}
-
-.left-content {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    text-align: center;
-    font-family: Arial, sans-serif;
-}
-
-.left-content img {
-    margin-top: 4rem;
-    width: 25%;
-    height: 25%;
-}
-
-.left-content h1 {
-    font-size: 2rem;
-    color: var(--black);
-}
-
-.left-content h2 {
-    font-size: 1.5rem;
-    color: rgb(252, 135, 89);
-}
-
-.left-content h3 {
-    font-size: 1rem;
-    color: var(--dark-gray);
-}
-
-.line {
-    width: 7rem;
-    background-color: var(--light-orange);
-    height: 0.063rem;
-    margin-top: 0.667rem;
-    margin-bottom: 1rem;
-}
-
-/*Start right panel*/
-.right-panel {
-    flex: 1;
-    height: 100%;
-    display: flex;
-}
-
-.right-content {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    flex-direction: column;
-}
-
-.right-content h1 {
-    margin-left: 4rem;
-    font-size: 1.625rem;
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--orange-white);
-}
-
-.right-content h3 {
-    margin-left: 4rem;
-    font-size: 1rem;
-    font-family:  Arial, Helvetica, sans-serif;
-    color: var(--orange-white);
-    margin-bottom: 4rem;
-}
-
-/* Start auth form*/
-.auth-form {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.input-text {
-    width: 75%;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.input-text label {
-    color: var(--white);
-    margin-bottom: 0.25rem;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 1.5rem;
-}
-
-.right-line {
-    width: 15.625rem;
-    background-color: var(--light-orange);
-    height: 0.063rem;
-    margin-top: 3rem;
-    margin-bottom: 1.5rem;
+.icon {
+    height: 5rem;
+    width: 5rem;
 }
