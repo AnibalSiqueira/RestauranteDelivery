@@ -94,7 +94,7 @@ public class FornecedorController extends HttpServlet {
         request.setAttribute("opcao", "executarAlterar");
         request.setAttribute("id_fornecedor", this.id_fornecedor);
         request.setAttribute("cnpj_fornecedor", this.cnpj_fornecedor);
-        request.setAttribute("ufCidade", this.razao_social_fornecedor);
+        request.setAttribute("razao_social_fornecedor", this.razao_social_fornecedor);
         request.setAttribute("nome_fantasia_fornecedor", this.nome_fantasia_fornecedor);
         request.setAttribute("endereco_fornecedor", this.endereco_fornecedor);
         request.setAttribute("telefone_fornecedor", this.telefone_fornecedor);
@@ -133,7 +133,7 @@ public class FornecedorController extends HttpServlet {
     }
 
     protected void executarExcluir(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        this.objFornecedor.setId_fornecedor(Integer.valueOf(this.id_fornecedor));
+        this.objFornecedor.setId_fornecedor(Integer.parseInt(this.id_fornecedor));
         this.objFornecedor.setCnpj_fornecedor(this.cnpj_fornecedor);
         this.objFornecedor.setRazao_social_fornecedor(this.razao_social_fornecedor);
         this.objFornecedor.setNome_fantasia_fornecedor(this.nome_fantasia_fornecedor);
@@ -141,7 +141,7 @@ public class FornecedorController extends HttpServlet {
         this.objFornecedor.setTelefone_fornecedor(this.telefone_fornecedor);
         this.objFornecedor.setEmail_fornecedor(this.email_fornecedor);
         this.objFornecedor.setAtivo(Boolean.valueOf(this.ativo));
-        this.objFornecedorDao.alterarFornecedor(this.objFornecedor);
+        this.objFornecedorDao.excluirFornecedor(this.objFornecedor);
         request.setAttribute("mensagem", "Cadastro do fornecedor excluído com sucesso!");
         this.encaminharPagina(request, response);
     }
