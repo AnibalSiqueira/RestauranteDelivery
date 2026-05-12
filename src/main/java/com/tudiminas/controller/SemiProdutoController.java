@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-@WebServlet("SemiProdutoController")
+@WebServlet("/SemiProdutoController")
 public class SemiProdutoController extends HttpServlet {
 
     String id_semi_produto;

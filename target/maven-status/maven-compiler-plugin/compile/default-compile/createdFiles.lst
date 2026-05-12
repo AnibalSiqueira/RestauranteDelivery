@@ -1,4 +1,12 @@
+com/tudiminas/model/dao/SemiProdutoDao.class
 com/tudiminas/model/dao/PedidoDao.class
 com/tudiminas/model/dao/PedidoDao$PedidoRowMapper.class
-com/tudiminas/model/entity/Pedido.class
+com/tudiminas/model/entity/Produto.class
 com/tudiminas/controller/PedidoController.class
+com/tudiminas/controller/ProdutoController.class
+com/tudiminas/model/dao/SemiProdutoDao$SemiProdutoRowMapper.class
+com/tudiminas/model/entity/Pedido.class
+com/tudiminas/model/entity/SemiProduto.class
+com/tudiminas/controller/SemiProdutoController.class
+com/tudiminas/model/dao/ProdutoDao.class
+com/tudiminas/model/dao/ProdutoDao$ProdutoRowMapper.class

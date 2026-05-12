@@ -33,56 +33,57 @@
     <body>
 
         <div class="left-panel">
-            <div class="container-div container-fluid">
-                    <div class="collapse navbar-collapse" id="menubar">
-
-            <div class="navbar-brand">
-
-                <a href="userspace.jsp">
-                    <img class="icon" src="images/tudiminas_icon.svg" alt="Logotipo da empresa" />
-                </a>
-
-                <button data-bs-target="#menubar" data-bs-toggle="collapse" class="navbar-toggler">
-
-                    <span class="fa-solid fa-bars"></span>
-
-                </button>
-
+            <div class="top-section">
+                <img src="images/tudiminas_logo_alt.svg" alt="The title tudiminas beside a steaming ceramic pot" />
             </div>
 
-            <div class="collapse navbar-collapse" id="menubar">
-
-                <ul class="navbar-nav">
-
-                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">
-                            Gerenciamento
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a href="CadastroFornecedor.jsp" class="dropdown-item">Fornecedores</a></li>
-                            <li><a href="CadastroIngrediente.jsp" class="dropdown-item">Ingredientes</a></li>
-                            <li><a href="CadastroPedido.jsp" class="dropdown-item">Pedidos</a></li>
-                            <li><a href="CadastroProduto.jsp" class="dropdown-item">Produtos</a></li>
-                            <li><a href="CadastroSemiProduto.jsp" class="dropdown-item">Semi-Produtos</a></li>
+            <div class="line"></div>
+            
+            <div class="middle-section">
+                <label for="operacao">Operação</label>
+                <nav class="side-menu" id="operacao">
+                        <ul class="column-menu">
+                            <li class="dropdown">
+                                <a class="dropdown-toggle" data-bs-toggle="collapse" data-bs-target="#cadastroMenu" href="#" aria-expanded="false">
+                                    Cadastro
+                                </a>
+                                <ul class="dropdown-menu collapse" id="cadastroMenu">
+                                    <li><a href="CadastroFornecedor.jsp" class="dropdown-item">Fornecedores</a></li>
+                                    <li><a href="CadastroIngrediente.jsp" class="dropdown-item">Ingredientes</a></li>
+                                    <li><a href="CadastroPedido.jsp" class="dropdown-item">Pedidos</a></li>
+                                    <li><a href="CadastroProduto.jsp" class="dropdown-item">Produtos</a></li>
+                                    <li><a href="CadastroSemiProduto.jsp" class="dropdown-item">Semi-Produtos</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="">Resumo do dia</a></li>
+                            <li><a href="">Pedidos</a></li>
+                            <li><a href="">Abertura/Fechamento</a></li>
                         </ul>
+                </nav>
 
-                    </li>
+                <label for="gestao">Gestão</label>
+                <nav class="side-menu" id="gestao">
+                    <ul class="column-menu">
+                        <li><a href="#">Estoque</a></li>
+                        <li><a href="#">Relatórios</a></li>
+                        <li><a href="#">Funcionários</a></li>
+                    </ul>
+                </nav>
 
-                    <li class="nav-item dropdown">
-
-                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Minha conta</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="login.html" class="dropdown-item">Sair</a></li>
-                            <li><a href="cadastro.html" class="dropdown-item">Cadastro</a></li>
-                        </ul>
-
-                    </li>
-                    <li class="nav-item"><a class="nav-link" href="#">Contato</a></li>
-
-                </ul>
-
+                <label for="administracao">Administração</label>
+                <nav class="side-menu" id="administracao">
+                    <ul class="column-menu">
+                        <li><a href="#">Financeiro</a></li>
+                        <li><a href="#">Configurações</a></li>
+                        <li><a href="#">Usuários e acessos</a></li>
+                        <li><a href="#">Logs do sistema</a></li>
+                    </ul>
+                </nav>
             </div>
+            
+            <div class="line"></div>
+            
+            <div class="bottom-section">
             </div>
         </div>
 

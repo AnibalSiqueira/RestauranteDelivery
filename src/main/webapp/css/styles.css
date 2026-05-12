@@ -8,9 +8,10 @@
     --black: rgb(10, 10, 10);
     --white: rgb(235, 254, 255);
     --orange-white: rgb(255, 244, 227);
+    --very-dark-orange: rgb(26, 9, 6);
 }
 
-/* Start body */
+/* Start common */
 body {
     background-color: var(--gray);
     width: 100%;
