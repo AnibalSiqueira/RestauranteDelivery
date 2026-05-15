@@ -1,0 +1,28 @@
+@import url(styles.css);
+
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.right-panel h1 {
+    text-align: center;
+    color: var(--white);
+    text-transform: uppercase;
+    font-size: 3.477rem;
+}
+
+.main-form {
+    background-color: var(--light-gray);
+    border-radius: 2rem;
+    box-shadow: 0rem 0rem 0.813rem 0.188rem var(--shadow);
+    padding: 3rem 2rem 3rem 2rem;
+}
+
+.right-panel form p {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+}

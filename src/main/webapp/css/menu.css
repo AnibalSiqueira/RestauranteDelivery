@@ -1,0 +1,109 @@
+@import url(styles.css);
+
+/* Start left-panel */
+/**
+Todo: make the commented code work.
+*/
+/* .left-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: middle;
+    justify-content: middle;
+    background-color: var(--very-dark-orange);
+    width: 20vw;
+    height: 100vh;
+}
+
+.right-panel {
+    width: 80vw;
+    height: 100vh;
+    background-color: yellow;
+} */
+.left-panel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 20vw;
+    height: 100vh;
+    background-color: var(--very-dark-orange);
+    /* remove display:flex alignment for now, add back after layout works */
+}
+
+.right-panel {
+    margin-left: 20vw;
+    min-height: 100vh;
+}
+
+
+.line {
+    width: 90%;
+    background-color: var(--orange);
+    height: 0.063rem;
+    margin-left: 0.667rem;
+}
+
+/* Start top section */
+.top-section {
+    height: 15%;
+    width: 100%;
+}
+
+.top-section img {
+    height: 83%;
+    width: auto;
+}
+
+/* Start middle section */
+.middle-section {
+    height: 70%;
+    width: 100%;
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    text-align: start;
+    text-transform: uppercase;
+}
+
+.middle-section nav {
+    margin-bottom: 1rem;
+}
+
+.side-menu {
+    width: 100%;
+    font-size: 1.3rem;
+}
+
+.side-menu ul {
+    list-style-type: none;
+}
+
+.side-menu ul li {
+    height: 1.5rem;
+    width: 100%;
+    margin-top: 0.5rem;
+    margin-bottom: 1.1338rem;
+    padding-top: 0.5rem;
+    padding-bottom: 1.1338rem;
+}
+
+.side-menu ul li a {
+    text-decoration: none;
+    color: var(--white);
+    margin: 0;
+}
+
+.dropdown-menu {
+    background-color: var(--orange);
+}
+
+.dropdown-item:hover {
+    background-color: var(--light-orange);
+    border-left: 0.177rem solid var(--dark-orange);
+}
+
+/* Start bottom section */
+.bottom-section {
+    height: 15%;
+    width: 100%;
+}
