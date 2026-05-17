@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html>
@@ -33,7 +34,7 @@
         </h1>
 
         <div class="main-form">
-            <form name="cadastro" method="post" action="${pageContext.request.contextPath}${URL_BASE}/FornecedorController">
+            <form name="cadastro" method="get" action="${pageContext.request.contextPath}${URL_BASE}/FornecedorController">
 
                 <input type="hidden" name="opcao" value="${opcao}" />
                 <input type="hidden" name="id_fornecedor" value="${id_fornecedor}" />
@@ -50,26 +51,30 @@
 
                 <p>
                     <label>Nome fantasia: </label>
-                    <input type="text" nome="nome_fantasia_fornecedor" value="${nome_fantasia_fornecedor}" size="40" />
+                    <input type="text" name="nome_fantasia_fornecedor" value="${nome_fantasia_fornecedor}" size="40" />
                 </p>
 
                 <p>
                     <label>Endereço: </label>
-                    <input type="text" nome="endereco_fornecedor" value="${endereco_fornecedor}" size="60" placeholder="Av. Holanda, 173 - Residencial oliveira" />
+                    <input type="text" name="endereco_fornecedor" value="${endereco_fornecedor}" size="60" placeholder="Av. Holanda, 173 - Residencial oliveira" />
                 </p>
 
                 <p>
                     <label>Telefone: </label>
-                    <input type="text" nome="telefone_fornecedor" value="${telefone_fornecedor}" size="30" placeholder="(35) 12345-6789" />
+                    <input type="text" name="telefone_fornecedor" value="${telefone_fornecedor}" size="30" placeholder="(35) 12345-6789" />
                 </p>
 
                 <p>
                     <label>Email: </label>
-                    <input type="text" nome="email_fornecedor" value="${email_fornecedor}" size="30" placeholder="seuemail@dominio.com" />
+                    <input type="text" name="email_fornecedor" value="${email_fornecedor}" size="30" placeholder="seuemail@dominio.com" />
                 </p>
 
                 <p>
                     <label>Ativo: </label>
+                    <select name="ativo">
+                        <option value="1">Sim</option>
+                        <option value="0">Não</option>
+                    </select>
                 </p>
 
                 <input type="submit" value="Salvar" name="Salvar" class="btn btn-success" />
@@ -88,7 +93,7 @@
             ${mensagem}
         </h2>
 
-        <table border="1" class="tabled">
+        <table border="2" class="tabled">
         
             <c:if test="${not empty listaFornecedor}">
                 <tr>
@@ -116,11 +121,16 @@
                     <td>${fornecedor.email_fornecedor}</td>
                     <td>${fornecedor.ativo}</td>
                     <td>
-                        <form name="cadastro" method="post" action="${pageContext.request.contextPath}${URL_BASE}/FornecedorController">
+                        <form name="cadastro" method="get" action="${pageContext.request.contextPath}${URL_BASE}/FornecedorController">
                     
-                            <input type="hidden" name="codigoCidade" value="${cidade.codigoCidade}" />
-                            <input type="hidden" name="nomeCidade" value="${cidade.nomeCidade}" />
-                            <input type="hidden" name="ufCidade" value="${cidade.ufCidade}" />
+                            <input type="hidden" name="id_fornecedor" value="${fornecedor.id_fornecedor}" />
+                            <input type="hidden" name="cnpj_fornecedor" value="${fornecedor.cnpj_fornecedor}" />
+                            <input type="hidden" name="razao_social_fornecedor" value="${fornecedor.razao_social_fornecedor}" />
+                            <input type="hidden" name="nome_fantasia_fornecedor" value="${fornecedor.nome_fantasia_fornecedor}" />
+                            <input type="hidden" name="endereco_fornecedor" value="${fornecedor.endereco_fornecedor}" />
+                            <input type="hidden" name="telefone_fornecedor" value="${fornecedor.telefone_fornecedor}" />
+                            <input type="hidden" name="email_fornecedor" value="${fornecedor.email_fornecedor}" />
+                            <input type="hidden" name="ativo" value="${fornecedor.ativo}" />
                             <input type="hidden" name="opcao" value="confirmarAlterar" />
                     
                             <button type="submit">Alterar</button>
@@ -131,9 +141,14 @@
                     <td>
                         <form name="cadastro" method="get" action="${pageContext.request.contextPath}${URL_BASE}/CidadeControlador">
                     
-                            <input type="hidden" name="codigoCidade" value="${cidade.codigoCidade}"/>
-                            <input type="hidden" name="nomeCidade" value="${cidade.nomeCidade}"/>
-                            <input type="hidden" name="ufCidade" value="${cidade.ufCidade}"/>
+                            <input type="hidden" name="id_fornecedor" value="${fornecedor.id_fornecedor}" />
+                            <input type="hidden" name="cnpj_fornecedor" value="${fornecedor.cnpj_fornecedor}" />
+                            <input type="hidden" name="razao_social_fornecedor" value="${fornecedor.razao_social_fornecedor}" />
+                            <input type="hidden" name="nome_fantasia_fornecedor" value="${fornecedor.nome_fantasia_fornecedor}" />
+                            <input type="hidden" name="endereco_fornecedor" value="${fornecedor.endereco_fornecedor}" />
+                            <input type="hidden" name="telefone_fornecedor" value="${fornecedor.telefone_fornecedor}" />
+                            <input type="hidden" name="email_fornecedor" value="${fornecedor.email_fornecedor}" />
+                            <input type="hidden" name="ativo" value="${fornecedor.ativo}" />
                             <input type="hidden" name="opcao" value="confirmarExcluir"/>
                     
                             <button type="submit">Excluir</button>

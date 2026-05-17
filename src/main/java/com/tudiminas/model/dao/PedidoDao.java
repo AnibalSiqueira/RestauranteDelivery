@@ -13,7 +13,7 @@ public class PedidoDao extends GenericDAO<Pedido> {
     }
 
     public void alterarPedido(Pedido objPedido) {
-        String sql = "UPDATE tb_fornecedor data_hora_pedido=?, nome_cliente=?, plataforma_pedido=?, telefone_cliente=?, endereco_entrega=?, status_pedido=?, valor_total=?, forma_pagamento=?, observacao=? WHERE id_pedido=?";
+        String sql = "UPDATE tb_fornecedor SET data_hora_pedido=?, nome_cliente=?, plataforma_pedido=?, telefone_cliente=?, endereco_entrega=?, status_pedido=?, valor_total=?, forma_pagamento=?, observacao=? WHERE id_pedido=?";
         this.save(sql, new Object[]{objPedido.getData_hora_pedido(),objPedido.getNome_cliente(),objPedido.getPlataforma_pedido(),objPedido.getTelefone_cliente(),objPedido.getEndereco_entrega(),objPedido.getStatus_pedido(),objPedido.getValor_total(),objPedido.getForma_pagamento(),objPedido.getObservacao(),objPedido.getId_pedido()});
     }
 

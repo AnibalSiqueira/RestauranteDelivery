@@ -13,7 +13,7 @@ public class ProdutoDao extends GenericDAO<Produto>{
     }
 
     public void alterarProduto(Produto objProduto) {
-        String sql = "UPDATE tb_produto nome_produto=?, descricao_produto=?, categoria_produto=?, preco_vendo=?, custo_produto=?, disponivel=? WHERE id_produto=?";
+        String sql = "UPDATE tb_produto SET nome_produto=?, descricao_produto=?, categoria_produto=?, preco_vendo=?, custo_produto=?, disponivel=? WHERE id_produto=?";
         this.save(sql, sql, new Object[]{objProduto.getNome_produto(),objProduto.getDescricao_produto(),objProduto.getCategoria_produto(),objProduto.getPreco_venda(),objProduto.getCusto_produto(),objProduto.getDisponivel(), objProduto.getId_produto()});
     }
 

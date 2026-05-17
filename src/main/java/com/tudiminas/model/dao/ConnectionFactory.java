@@ -14,7 +14,7 @@ public class ConnectionFactory {
 
     private ConnectionFactory() {
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Class.forName(this.DB_DRIVER);
         } catch (ClassNotFoundException var2) {
             throw new RuntimeException("Driver do banco de dados não encontrado.");
         }
@@ -29,7 +29,7 @@ public class ConnectionFactory {
     }
 
     public Connection getConnection() throws SQLException {
-        return DriverManager.getConnection("jdbc:mysql://localhost:3306/bdestudo?useSSL=false", "root", "123456");
+        return DriverManager.getConnection(this.DB_URL, this.DB_USER, this.DB_PASSWORD);
     }
 
     public PreparedStatement getPreparedStatement(String sql) throws SQLException {

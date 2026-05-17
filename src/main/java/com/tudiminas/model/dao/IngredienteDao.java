@@ -13,7 +13,7 @@ public class IngredienteDao extends GenericDAO<Ingrediente> {
     }
 
     public void alterarIngrediente(Ingrediente objIngrediente) {
-        String sql = "UPDATE tb_ingrediente nome_ingrediente=?, unidade_ingrediente=?, estoque_atual=?, estoque_minimo=?, custo_unitario=? WHERE id_ingrediente=?";
+        String sql = "UPDATE tb_ingrediente SET nome_ingrediente=?, unidade_ingrediente=?, estoque_atual=?, estoque_minimo=?, custo_unitario=? WHERE id_ingrediente=?";
         this.save(sql, new Object[]{objIngrediente.getNome_ingredienet(),objIngrediente.getUnidade_medida(),objIngrediente.getEstoque_atual(),objIngrediente.getEstoque_minimo(),objIngrediente.getCusto_unitario(),objIngrediente.getId_ingrediente()});
 
     }

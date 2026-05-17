@@ -12,7 +12,7 @@ public class SemiProdutoDao extends GenericDAO<SemiProduto> {
     }
 
     public void alterarSemiProduto(SemiProduto objSemiProduto) {
-        String sql = "UPDATE tb_semi_prduto nome_semi_produto=?, descricao_semi_produto=?, unidade_medida=?, estoque_atual=?, custo_producao=? WHERE id_semi_produto=?";
+        String sql = "UPDATE tb_semi_prduto SET nome_semi_produto=?, descricao_semi_produto=?, unidade_medida=?, estoque_atual=?, custo_producao=? WHERE id_semi_produto=?";
         this.save(sql, new Object[]{objSemiProduto.getNome_semi_produto(),objSemiProduto.getDescricao_semi_produto(),objSemiProduto.getUnidade_medida(),objSemiProduto.getEstoque_atual(), objSemiProduto.getCusto_producao(),objSemiProduto.getId_semi_produto()});
     }
 

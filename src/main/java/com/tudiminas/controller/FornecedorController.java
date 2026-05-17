@@ -2,6 +2,7 @@ package com.tudiminas.controller;
 
 import com.tudiminas.model.dao.FornecedorDao;
 import com.tudiminas.model.entity.Fornecedor;
+import com.tudiminas.service.WebConstant;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,7 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/FornecedorController")
+@WebServlet(WebConstant.BASE_PATH + "/FornecedorController")
 public class FornecedorController extends HttpServlet {
 
     String id_fornecedor;
@@ -122,7 +123,7 @@ public class FornecedorController extends HttpServlet {
         request.setAttribute("opcao", "executarExcluir");
         request.setAttribute("id_fornecedor", this.id_fornecedor);
         request.setAttribute("cnpj_fornecedor", this.cnpj_fornecedor);
-        request.setAttribute("ufCidade", this.razao_social_fornecedor);
+        request.setAttribute("razao_social_fornecedor", this.razao_social_fornecedor);
         request.setAttribute("nome_fantasia_fornecedor", this.nome_fantasia_fornecedor);
         request.setAttribute("endereco_fornecedor", this.endereco_fornecedor);
         request.setAttribute("telefone_fornecedor", this.telefone_fornecedor);
