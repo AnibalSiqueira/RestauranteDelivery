@@ -2,6 +2,7 @@ package com.tudiminas.controller;
 
 import com.tudiminas.model.dao.SemiProdutoDao;
 import com.tudiminas.model.entity.SemiProduto;
+import com.tudiminas.service.WebConstant;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -12,7 +13,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-@WebServlet("/SemiProdutoController")
+@WebServlet(WebConstant.BASE_PATH + "/SemiProdutoController")
 public class SemiProdutoController extends HttpServlet {
 
     String id_semi_produto;
@@ -31,30 +32,47 @@ public class SemiProdutoController extends HttpServlet {
     }
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest rq, HttpServletResponse rp) throws ServletException, IOException {
         try {
-            String opcao = request.getParameter("opcao");
+            String opcao = rq.getParameter("opcao");
             if(opcao == null || opcao.isEmpty()) {
                 opcao = "cadastrar";
             }
 
-            this.id_semi_produto = request.getParameter("id_semi_produto");
-            this.nome_semi_produto = request.getParameter("nome_semi_produto");
-            this.descricao_semi_produto = request.getParameter("descricao_semi_produto");
-            this.unidade_medida = request.getParameter("unidade_medida");
-            this.estoque_atual = request.getParameter("estoque_atual");
-            this.custo_producao = request.getParameter("custo_producao");
+            this.id_semi_produto = rq.getParameter("id_semi_produto");
+            this.nome_semi_produto = rq.getParameter("nome_semi_produto");
+            this.descricao_semi_produto = rq.getParameter("descricao_semi_produto");
+            this.unidade_medida = rq.getParameter("unidade_medida");
+            this.estoque_atual = rq.getParameter("estoque_atual");
+            this.custo_producao = rq.getParameter("custo_producao");
 
             switch (opcao) {
                 case "cadastrar":
-                    this.cadastrar(request, response);
+                    this.cadastrar(rq, rp);
                     break;
+                case "confirmarAlterar":
+                    this.confirmarAlterar(rq, rp);
+                    break;
+                case "executarAlterar":
+                    this.executarAlterar(rq, rp);
+                    break;
+                case "confirmarExcluir":
+                    this.confirmarExcluir(rq, rp);
+                    break;
+                case "executarExcluir":
+                    this.executarExcluir(rq, rp);
+                    break;
+                case "cancelar":
+                    this.cancelar(rq, rp);
+                    break;
+                default:
+                    throw new IllegalArgumentException("Opção Inválida: " + opcao);
             }
 
         } catch (NumberFormatException NFE) {
-            response.getWriter().println("Erro:" + NFE.getMessage());
+            rp.getWriter().println("Erro:" + NFE.getMessage());
         } catch (IllegalArgumentException IAE) {
-            response.getWriter().println("Erro:" + IAE.getMessage());
+            rp.getWriter().println("Erro:" + IAE.getMessage());
         }
     }
 

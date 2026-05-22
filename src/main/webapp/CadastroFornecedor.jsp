@@ -8,18 +8,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="css/bootstrap-css/bootstrap.css" />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/menu.css" />
-    <link rel="stylesheet" href="css/cadastroFornecedor.css" />
-
-    <!-- JS -->
-    <script src="js/bootstrap-js/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/bootstrap-css/bootstrap.css" />
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css" />
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/menu.css" />
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/cadastro.css" />
 
     <title>Restaurante Delivery</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="images/tudiminas_icon.svg" />
+    <link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/images/tudiminas_icon.svg" />
 
 </head>
 
@@ -39,39 +36,39 @@
 
                 <p>
                     <label>CNPJ: </label>
-                    <input type="text" name="cnpj_fornecedor" value="${cnpj_fornecedor}" size="40" placeholder="00.000.000/0000-00" />
+                    <input type="text" id="cnpj_fornecedor" name="cnpj_fornecedor" value="${cnpj_fornecedor}" size="40" placeholder="00.000.000/0000-00" required />
                 </p>
 
                 <p>
                     <label>Razão social: </label>
-                    <input type="text" name="razao_social_fornecedor" value="${razao_social_fornecedor}" size="40" />
+                    <input type="text" name="razao_social_fornecedor" value="${razao_social_fornecedor}" size="40" required />
                 </p>
 
                 <p>
                     <label>Nome fantasia: </label>
-                    <input type="text" name="nome_fantasia_fornecedor" value="${nome_fantasia_fornecedor}" size="40" />
+                    <input type="text" name="nome_fantasia_fornecedor" value="${nome_fantasia_fornecedor}" size="40" required />
                 </p>
 
                 <p>
                     <label>Endereço: </label>
-                    <input type="text" name="endereco_fornecedor" value="${endereco_fornecedor}" size="60" placeholder="Av. Holanda, 173 - Residencial oliveira" />
+                    <input type="text" name="endereco_fornecedor" value="${endereco_fornecedor}" size="60" placeholder="Av. Holanda, 173 - Residencial oliveira" required />
                 </p>
 
                 <p>
                     <label>Telefone: </label>
-                    <input type="text" name="telefone_fornecedor" value="${telefone_fornecedor}" size="30" placeholder="(35) 12345-6789" />
+                    <input type="text" id="telefone_fornecedor" name="telefone_fornecedor" value="${telefone_fornecedor}" size="30" placeholder="(35) 12345-6789" required />
                 </p>
 
                 <p>
                     <label>Email: </label>
-                    <input type="text" name="email_fornecedor" value="${email_fornecedor}" size="30" placeholder="seuemail@dominio.com" />
+                    <input type="email" name="email_fornecedor" value="${email_fornecedor}" size="30" placeholder="seuemail@dominio.com" required />
                 </p>
 
                 <p>
                     <label>Ativo: </label>
                     <select name="ativo">
-                        <option value="1">Sim</option>
-                        <option value="0">Não</option>
+                        <option value="true">Sim</option>
+                        <option value="false">Não</option>
                     </select>
                 </p>
 
@@ -159,5 +156,10 @@
             </c:forEach>
         </table>
     </div>
+
+    <!-- JS -->
+    <script src="${pageContext.request.contextPath}/js/bootstrap-js/bootstrap.bundle.js" ></script>
+    <script src="${pageContext.request.contextPath}/js/fornecedorFormatacao.js" ></script>
+
 </body>
 </html>

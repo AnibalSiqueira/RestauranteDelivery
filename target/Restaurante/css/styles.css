@@ -19,6 +19,10 @@ body {
     height: 100vh;
 }
 
+textarea {
+    resize: none;
+}
+
 /* Start menu*/
 .menu {
     height: auto;

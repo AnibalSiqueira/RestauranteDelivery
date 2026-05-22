@@ -2,6 +2,7 @@ package com.tudiminas.controller;
 
 import com.tudiminas.model.dao.ProdutoDao;
 import com.tudiminas.model.entity.Produto;
+import com.tudiminas.service.WebConstant;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,7 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/ProdutoController")
+@WebServlet(WebConstant.BASE_PATH + "/ProdutoController")
 public class ProdutoController extends HttpServlet {
 
     String id_produto;
@@ -23,6 +24,7 @@ public class ProdutoController extends HttpServlet {
     String disponivel;
     Produto objProduto;
     ProdutoDao objProdutoDao;
+
     @Override
     public void init() throws ServletException {
         this.objProduto = new Produto();
@@ -44,7 +46,7 @@ public class ProdutoController extends HttpServlet {
             this.categoria_produto = request.getParameter("categoria_produto");
             this.preco_venda = request.getParameter("preco_venda");
             this.custo_produto = request.getParameter("custo_produto");
-            this.disponivel = request.getParameter("ativo");
+            this.disponivel = request.getParameter("disponivel");
 
             switch (opcao) {
                 case "cadastrar":
@@ -115,7 +117,7 @@ public class ProdutoController extends HttpServlet {
     }
 
     protected void confirmarExcluir(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.setAttribute("opcao", "executarAlterar");
+        request.setAttribute("opcao", "executarExcluir");
         request.setAttribute("id_produto", this.id_produto);
         request.setAttribute("nome_produto", this.nome_produto);
         request.setAttribute("descricao_produto", this.descricao_produto);
@@ -154,7 +156,7 @@ public class ProdutoController extends HttpServlet {
 
     protected void encaminharPagina(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         List<Produto> listaProduto = this.objProdutoDao.buscarTodosProdutos();
-        request.setAttribute("listaProduto", listaProduto);
+        request.setAttribute("listaProdutos", listaProduto);
         RequestDispatcher dispatcher = request.getRequestDispatcher("/CadastroProduto.jsp");
         dispatcher.forward(request, response);
     }

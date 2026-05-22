@@ -1,9 +1,0 @@
-:root {
-    --brown: rgb(136, 94, 60);
-}
-
-/* Start Header */
-.container-div {
-    background-color: var(--brown);
-    height: 2.5em;
-}

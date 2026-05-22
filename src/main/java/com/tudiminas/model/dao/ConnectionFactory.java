@@ -8,7 +8,7 @@ import java.sql.SQLException;
 public class ConnectionFactory {
     private static final String DB_URL = "jdbc:mysql://localhost:3306/delivery?useSSL=false";
     private static final String DB_DRIVER = "com.mysql.cj.jdbc.Driver";
-    private static final String DB_USER = "Loki";
+    private static final String DB_USER = "loki";
     private static final String DB_PASSWORD = "Lo_ki072ll";
     private static ConnectionFactory instance;
 

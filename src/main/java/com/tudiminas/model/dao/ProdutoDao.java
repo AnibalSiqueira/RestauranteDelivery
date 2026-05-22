@@ -8,27 +8,27 @@ import java.util.List;
 public class ProdutoDao extends GenericDAO<Produto>{
 
     public void salvarProduto(Produto objProduto) {
-        String sql = "INSERT INTO tb_produto(nome_produto, descricao_produto, categoria_produto, preco_venda, custo_produto, disponivel) VALUES(?,?,?,?,?,?)";
-        this.save(sql, new Object[]{objProduto.getNome_produto(),objProduto.getDescricao_produto(),objProduto.getCategoria_produto(),objProduto.getPreco_venda(),objProduto.getCusto_produto(),objProduto.getDisponivel()});
+        String sql = "INSERT INTO tb_produtos(nome_produto, descricao_produto, categoria_produto, preco_venda, custo_produto, disponivel) VALUES(?,?,?,?,?,?)";
+        this.save(sql, objProduto.getNome_produto(),objProduto.getDescricao_produto(),objProduto.getCategoria_produto(),objProduto.getPreco_venda(),objProduto.getCusto_produto(),objProduto.getDisponivel());
     }
 
     public void alterarProduto(Produto objProduto) {
-        String sql = "UPDATE tb_produto SET nome_produto=?, descricao_produto=?, categoria_produto=?, preco_vendo=?, custo_produto=?, disponivel=? WHERE id_produto=?";
-        this.save(sql, sql, new Object[]{objProduto.getNome_produto(),objProduto.getDescricao_produto(),objProduto.getCategoria_produto(),objProduto.getPreco_venda(),objProduto.getCusto_produto(),objProduto.getDisponivel(), objProduto.getId_produto()});
+        String sql = "UPDATE tb_produtos SET nome_produto=?, descricao_produto=?, categoria_produto=?, preco_venda=?, custo_produto=?, disponivel=? WHERE id_produto=?";
+        this.save(sql, objProduto.getNome_produto(),objProduto.getDescricao_produto(),objProduto.getCategoria_produto(),objProduto.getPreco_venda(),objProduto.getCusto_produto(),objProduto.getDisponivel(), objProduto.getId_produto());
     }
 
     public void excluirProduto(Produto objProduto) {
-        String sql = "DELETE FROM tb_produto WHERE id_produto=?";
-        this.save(sql, new Object[objProduto.getId_produto()]);
+        String sql = "DELETE FROM tb_produtos WHERE id_produto=?";
+        this.save(sql, objProduto.getId_produto());
     }
 
     public Produto buscarProdutoPorId(int id) {
-        String sql = "SELECT * FROM tb_produto WHERE id_produto=?";
-        return (Produto) this.buscarPorId(sql, new ProdutoRowMapper(), new Object[]{id});
+        String sql = "SELECT * FROM tb_produtos WHERE id_produto=?";
+        return (Produto) this.buscarPorId(sql, new ProdutoRowMapper(), id);
     }
 
     public List<Produto> buscarTodosProdutos() {
-        String sql = "SELECT * FROM tb_fornecedor";
+        String sql = "SELECT * FROM tb_produtos";
         return this.buscarTodos(sql, new ProdutoRowMapper());
     }
 

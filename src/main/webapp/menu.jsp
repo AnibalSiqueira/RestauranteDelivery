@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <div class="left-panel">
             <div class="top-section">
-                <img src="images/tudiminas_logo_alt.svg" alt="The title tudiminas beside a steaming ceramic pot" />
+                <img src="${pageContext.request.contextPath}/images/tudiminas_logo_alt.svg" alt="The title tudiminas beside a steaming ceramic pot" />
             </div>
 
             <div class="line"></div>
@@ -15,11 +15,11 @@
                                     Cadastro
                                 </a>
                                 <ul class="dropdown-menu collapse" id="cadastroMenu">
-                                    <li><a href="CadastroFornecedor.jsp" class="dropdown-item">Fornecedores</a></li>
-                                    <li><a href="CadastroIngrediente.jsp" class="dropdown-item">Ingredientes</a></li>
-                                    <li><a href="CadastroPedido.jsp" class="dropdown-item">Pedidos</a></li>
-                                    <li><a href="CadastroProduto.jsp" class="dropdown-item">Produtos</a></li>
-                                    <li><a href="CadastroSemiProduto.jsp" class="dropdown-item">Semi-Produtos</a></li>
+                                    <li><a href="${pageContext.request.contextPath}/CadastroFornecedor.jsp" class="dropdown-item">Fornecedores</a></li>
+                                    <li><a href="${pageContext.request.contextPath}/CadastroIngrediente.jsp" class="dropdown-item">Ingredientes</a></li>
+                                    <li><a href="${pageContext.request.contextPath}/CadastroPedido.jsp" class="dropdown-item">Pedidos</a></li>
+                                    <li><a href="${pageContext.request.contextPath}/CadastroProduto.jsp" class="dropdown-item">Produtos</a></li>
+                                    <li><a href="${pageContext.request.contextPath}/CadastroSemiProduto.jsp" class="dropdown-item">Semi-Produtos</a></li>
                                 </ul>
                             </li>
                             <li><a href="">Resumo do dia</a></li>

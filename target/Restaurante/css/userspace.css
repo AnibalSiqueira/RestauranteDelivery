@@ -1,6 +1,0 @@
-/* start Panel */
-.left-panel {
-    display: flex;   
-    flex-direction: column;
-    background-color: var(--dark-orange);
-}

@@ -2,6 +2,7 @@ package com.tudiminas.controller;
 
 import com.tudiminas.model.dao.IngredienteDao;
 import com.tudiminas.model.entity.Ingrediente;
+import com.tudiminas.service.WebConstant;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,7 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/IngredienteController")
+@WebServlet(WebConstant.BASE_PATH + "/IngredienteController")
 public class IngredienteController extends HttpServlet {
 
     String id_ingrediente;
@@ -37,7 +38,7 @@ public class IngredienteController extends HttpServlet {
                 opcao = "cadastrar";
             }
 
-            this.id_ingrediente = rq.getParameter("id_fornecedor");
+            this.id_ingrediente = rq.getParameter("id_ingrediente");
             this.nome_ingrediente = rq.getParameter("nome_ingrediente");
             this.unidade_medida = rq.getParameter("unidade_medida");
             this.estoque_atual = rq.getParameter("estoque_atual");
@@ -75,7 +76,7 @@ public class IngredienteController extends HttpServlet {
     }   
 
     protected void cadastrar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        this.objIngrediente.setNome_ingredienet(this.nome_ingrediente);
+        this.objIngrediente.setNome_ingrediente(this.nome_ingrediente);
         this.objIngrediente.setUnidade_medida(this.unidade_medida);
         this.objIngrediente.setEstoque_atual(Double.valueOf(this.estoque_atual));
         this.objIngrediente.setEstoque_minimo(Double.valueOf(this.estoque_minimo));
@@ -91,7 +92,7 @@ public class IngredienteController extends HttpServlet {
         request.setAttribute("nome_ingrediente", this.nome_ingrediente);
         request.setAttribute("unidade_medida", this.unidade_medida);
         request.setAttribute("estoque_atual", this.estoque_atual);
-        request.setAttribute("estoque_atual", this.estoque_minimo);
+        request.setAttribute("estoque_minimo", this.estoque_minimo);
         request.setAttribute("custo_unitario", this.custo_unitario);
         request.setAttribute("mensagem", "Edite os dados e clique no botão salvar");
         this.encaminharPagina(request, response);
@@ -99,12 +100,12 @@ public class IngredienteController extends HttpServlet {
 
     protected void executarAlterar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         this.objIngrediente.setId_ingrediente(Integer.valueOf(this.id_ingrediente));
-        this.objIngrediente.setNome_ingredienet(this.nome_ingrediente);
+        this.objIngrediente.setNome_ingrediente(this.nome_ingrediente);
         this.objIngrediente.setUnidade_medida(this.unidade_medida);
         this.objIngrediente.setEstoque_atual(Double.valueOf(this.estoque_atual));
         this.objIngrediente.setEstoque_minimo(Double.valueOf(this.estoque_minimo));
         this.objIngrediente.setCusto_unitario(Double.valueOf(this.custo_unitario));
-        this.objIngredienteDao.salvarIngrediente(this.objIngrediente);
+        this.objIngredienteDao.alterarIngrediente(this.objIngrediente);
         request.setAttribute("mensagem", "Cadastro do ingrediente alterado com sucesso");
         this.encaminharPagina(request, response);
     }
@@ -115,7 +116,7 @@ public class IngredienteController extends HttpServlet {
         request.setAttribute("nome_ingrediente", this.nome_ingrediente);
         request.setAttribute("unidade_medida", this.unidade_medida);
         request.setAttribute("estoque_atual", this.estoque_atual);
-        request.setAttribute("estoque_atual", this.estoque_minimo);
+        request.setAttribute("estoque_minimo", this.estoque_minimo);
         request.setAttribute("custo_unitario", this.custo_unitario);
         request.setAttribute("mensagem", "Clique no botão salvar para excluir");
         this.encaminharPagina(request, response);
@@ -123,7 +124,7 @@ public class IngredienteController extends HttpServlet {
 
     protected void executarExcluir(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         this.objIngrediente.setId_ingrediente(Integer.valueOf(this.id_ingrediente));
-        this.objIngrediente.setNome_ingredienet(this.nome_ingrediente);
+        this.objIngrediente.setNome_ingrediente(this.nome_ingrediente);
         this.objIngrediente.setUnidade_medida(this.unidade_medida);
         this.objIngrediente.setEstoque_atual(Double.valueOf(this.estoque_atual));
         this.objIngrediente.setEstoque_minimo(Double.valueOf(this.estoque_minimo));
@@ -149,7 +150,7 @@ public class IngredienteController extends HttpServlet {
     protected void encaminharPagina(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         List<Ingrediente> listaIngrediente = this.objIngredienteDao.buscarTodosIngredientes();
         request.setAttribute("listaIngrediente",listaIngrediente);
-        RequestDispatcher dispatcher = request.getRequestDispatcher("CadastroIngrediente.jsp");
+        RequestDispatcher dispatcher = request.getRequestDispatcher("/CadastroIngrediente.jsp");
         dispatcher.forward(request, response);
     }
 
