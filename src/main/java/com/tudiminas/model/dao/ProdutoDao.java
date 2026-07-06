@@ -32,6 +32,10 @@ public class ProdutoDao extends GenericDAO<Produto>{
         return this.buscarTodos(sql, new ProdutoRowMapper());
     }
 
+    public List<Produto> buscarTodos() {
+        return buscarTodosProdutos();
+    }
+
     public static class ProdutoRowMapper implements RowMapper<Produto> {
 
         @Override

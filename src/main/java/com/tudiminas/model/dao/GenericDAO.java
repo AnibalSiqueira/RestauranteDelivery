@@ -55,7 +55,7 @@ public class GenericDAO<T> {
         }
     }
 
-    public List<T> buscarTodos(String comandoSql, RowMapper<T> rowMapper) {
+    public List<T> buscarTodos(String comandoSql, RowMapper<T> rowMapper, Object... parametros) {
         List<T> entidades = new ArrayList<>();
         Connection con = null;
         PreparedStatement pstmt = null;
@@ -63,6 +63,9 @@ public class GenericDAO<T> {
         try {
             con = connectionFactory.getConnection();
             pstmt = con.prepareStatement(comandoSql);
+            for (int i = 0; i < parametros.length; i++) {
+                pstmt.setObject(i + 1, parametros[i]);
+            }
             rs = pstmt.executeQuery();
             while (rs.next()) {
                 entidades.add(rowMapper.mapRow(rs));
@@ -79,6 +82,10 @@ public class GenericDAO<T> {
             }
         }
         return entidades;
+    }
+
+    public List<T> buscarTodos(String comandoSql, RowMapper<T> rowMapper) {
+        return buscarTodos(comandoSql, rowMapper, new Object[]{});
     }
 
     public T buscarPorId(String comandoSql, RowMapper<T> rowMapper, Object... parametros) {

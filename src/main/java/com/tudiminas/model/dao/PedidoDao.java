@@ -32,6 +32,10 @@ public class PedidoDao extends GenericDAO<Pedido> {
         return this.buscarTodos(sql, new PedidoRowMapper());
     }
 
+    public List<Pedido> buscarTodos() {
+        return buscarTodosPedidos();
+    }
+
     public static class PedidoRowMapper implements RowMapper<Pedido> {
         @Override
         public Pedido mapRow(ResultSet rs) throws SQLException {

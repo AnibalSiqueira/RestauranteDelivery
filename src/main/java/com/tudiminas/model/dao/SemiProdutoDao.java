@@ -31,6 +31,10 @@ public class SemiProdutoDao extends GenericDAO<SemiProduto> {
         return this.buscarTodos(sql, new SemiProdutoRowMapper());
     }
 
+    public List<SemiProduto> buscarTodos() {
+        return buscarTodosSemiProdutos();
+    }
+
     public static class SemiProdutoRowMapper implements RowMapper<SemiProduto> {
         @Override
         public SemiProduto mapRow(ResultSet rs) throws SQLException {

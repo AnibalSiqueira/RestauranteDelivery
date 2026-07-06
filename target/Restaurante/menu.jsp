@@ -15,11 +15,14 @@
                                     Cadastro
                                 </a>
                                 <ul class="dropdown-menu collapse" id="cadastroMenu">
-                                    <li><a href="${pageContext.request.contextPath}/CadastroFornecedor.jsp" class="dropdown-item">Fornecedores</a></li>
-                                    <li><a href="${pageContext.request.contextPath}/CadastroIngrediente.jsp" class="dropdown-item">Ingredientes</a></li>
-                                    <li><a href="${pageContext.request.contextPath}/CadastroPedido.jsp" class="dropdown-item">Pedidos</a></li>
-                                    <li><a href="${pageContext.request.contextPath}/CadastroProduto.jsp" class="dropdown-item">Produtos</a></li>
-                                    <li><a href="${pageContext.request.contextPath}/CadastroSemiProduto.jsp" class="dropdown-item">Semi-Produtos</a></li>
+                                    <li><a href="${pageContext.request.contextPath}${URL_BASE}/FornecedorController" class="dropdown-item">Fornecedores</a></li>
+                                    <li><a href="${pageContext.request.contextPath}${URL_BASE}/IngredienteController" class="dropdown-item">Ingredientes</a></li>
+                                    <li><a href="${pageContext.request.contextPath}${URL_BASE}/PedidoController" class="dropdown-item">Pedidos</a></li>
+                                    <li><a href="${pageContext.request.contextPath}${URL_BASE}/ProdutoController" class="dropdown-item">Produtos</a></li>
+                                    <li><a href="${pageContext.request.contextPath}${URL_BASE}/SemiProdutoController" class="dropdown-item">Semi-Produtos</a></li>
+                                    <li><a href="${pageContext.request.contextPath}${URL_BASE}/CompraController?opcao=cancelar" class="dropdown-item">Compra</a></li>
+                                    <li><a href="${pageContext.request.contextPath}${URL_BASE}/ReceitaController?opcao=cancelar" class="dropdown-item">Receitas</a></li>
+                                    <li><a href="${pageContext.request.contextPath}${URL_BASE}/ReceitaIngredienteController?opcao=cancelar" class="dropdown-item">Itens Receita</a></li>
                                 </ul>
                             </li>
                             <li><a href="">Resumo do dia</a></li>
