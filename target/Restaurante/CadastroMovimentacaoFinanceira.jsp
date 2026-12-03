@@ -57,33 +57,28 @@
                 </p>
 
                 <p>
-                    <label>Pedido: </label>
-                    <select name="id_pedido">
-                        <option value="0">Nenhum</option>
-                        <c:forEach var="pedido" items="${listaPedidos}">
-                            <c:choose>
-                                <c:when test="${pedido.id_pedido eq id_pedido}">
-                                    <option selected value="${pedido.id_pedido}">${pedido.id_pedido} - ${pedido.nome_cliente}</option>
-                                </c:when>
-                                <c:otherwise>
-                                    <option value="${pedido.id_pedido}">${pedido.id_pedido} - ${pedido.nome_cliente}</option>
-                                </c:otherwise>
-                            </c:choose>
-                        </c:forEach>
-                    </select>
-                </p>
-
-                <p>
-                    <label>Compra: </label>
-                    <select name="id_compra">
+                    <label>Transação Comercial: </label>
+                    <select name="id_transacao">
                         <option value="0">Nenhuma</option>
-                        <c:forEach var="compra" items="${listaCompras}">
+                        <c:forEach var="transacao" items="${listaTransacoes}">
                             <c:choose>
-                                <c:when test="${compra.id_compra eq id_compra}">
-                                    <option selected value="${compra.id_compra}">${compra.id_compra} - ${compra.fornecedor != null ? compra.fornecedor.razao_social_fornecedor : ''}</option>
+                                <c:when test="${transacao.id_transacao eq id_transacao}">
+                                    <option selected value="${transacao.id_transacao}">
+                                        ${transacao.tipo_transacao == 'compra' ? 'COMPRA' : 'VENDA'} #${transacao.id_transacao} - 
+                                        ${transacao.tipo_transacao == 'compra' 
+                                            ? (transacao.fornecedor != null ? transacao.fornecedor.razao_social_fornecedor : transacao.id_parte_relacionada)
+                                            : ('Cliente ' + transacao.id_parte_relacionada)}
+                                        - R$ ${transacao.valor_total}
+                                    </option>
                                 </c:when>
                                 <c:otherwise>
-                                    <option value="${compra.id_compra}">${compra.id_compra} - ${compra.fornecedor != null ? compra.fornecedor.razao_social_fornecedor : ''}</option>
+                                    <option value="${transacao.id_transacao}">
+                                        ${transacao.tipo_transacao == 'compra' ? 'COMPRA' : 'VENDA'} #${transacao.id_transacao} - 
+                                        ${transacao.tipo_transacao == 'compra' 
+                                            ? (transacao.fornecedor != null ? transacao.fornecedor.razao_social_fornecedor : transacao.id_parte_relacionada)
+                                            : ('Cliente ' + transacao.id_parte_relacionada)}
+                                        - R$ ${transacao.valor_total}
+                                    </option>
                                 </c:otherwise>
                             </c:choose>
                         </c:forEach>
@@ -127,8 +122,7 @@
                     <th>TIPO</th>
                     <th>VALOR</th>
                     <th>DESCRIÇÃO</th>
-                    <th>PEDIDO</th>
-                    <th>COMPRA</th>
+                    <th>TRANSAÇÃO</th>
                     <th>FORMA PAGAMENTO</th>
                     <th>ALTERAR</th>
                     <th>EXCLUIR</th>
@@ -142,8 +136,21 @@
                     <td>${movimentacao.tipo_movimentacao}</td>
                     <td>${movimentacao.valor}</td>
                     <td>${movimentacao.descricao}</td>
-                    <td>${movimentacao.pedido != null ? movimentacao.pedido.id_pedido : ''}</td>
-                    <td>${movimentacao.compra != null ? movimentacao.compra.id_compra : ''}</td>
+                    <td>
+                        <c:choose>
+                            <c:when test="${movimentacao.transacao != null}">
+                                ${movimentacao.transacao.tipo_transacao == 'compra' ? 'COMPRA' : 'VENDA'} #${movimentacao.transacao.id_transacao}
+                                <br><small>
+                                    ${movimentacao.transacao.tipo_transacao == 'compra' 
+                                        ? (movimentacao.transacao.fornecedor != null ? movimentacao.transacao.fornecedor.razao_social_fornecedor : movimentacao.transacao.id_parte_relacionada)
+                                        : ('Cliente ' + movimentacao.transacao.id_parte_relacionada)}
+                                </small>
+                            </c:when>
+                            <c:otherwise>
+                                -
+                            </c:otherwise>
+                        </c:choose>
+                    </td>
                     <td>${movimentacao.forma_pagamento}</td>
                     <td>
                         <form name="cadastro" method="get" action="${pageContext.request.contextPath}${URL_BASE}/MovimentacaoFinanceiraController">
@@ -153,8 +160,7 @@
                             <input type="hidden" value="${movimentacao.tipo_movimentacao}" name="tipo_movimentacao" />
                             <input type="hidden" value="${movimentacao.valor}" name="valor" />
                             <input type="hidden" value="${movimentacao.descricao}" name="descricao" />
-                            <input type="hidden" value="${movimentacao.pedido != null ? movimentacao.pedido.id_pedido : '0'}" name="id_pedido" />
-                            <input type="hidden" value="${movimentacao.compra != null ? movimentacao.compra.id_compra : '0'}" name="id_compra" />
+                            <input type="hidden" value="${movimentacao.transacao != null ? movimentacao.transacao.id_transacao : '0'}" name="id_transacao" />
                             <input type="hidden" value="${movimentacao.forma_pagamento}" name="forma_pagamento" />
                             <input type="hidden" name="opcao" value="confirmarAlterar" />
                     
@@ -171,8 +177,7 @@
                             <input type="hidden" value="${movimentacao.tipo_movimentacao}" name="tipo_movimentacao" />
                             <input type="hidden" value="${movimentacao.valor}" name="valor" />
                             <input type="hidden" value="${movimentacao.descricao}" name="descricao" />
-                            <input type="hidden" value="${movimentacao.pedido != null ? movimentacao.pedido.id_pedido : '0'}" name="id_pedido" />
-                            <input type="hidden" value="${movimentacao.compra != null ? movimentacao.compra.id_compra : '0'}" name="id_compra" />
+                            <input type="hidden" value="${movimentacao.transacao != null ? movimentacao.transacao.id_transacao : '0'}" name="id_transacao" />
                             <input type="hidden" value="${movimentacao.forma_pagamento}" name="forma_pagamento" />
                             <input type="hidden" name="opcao" value="confirmarExcluir"/>
                     
@@ -181,7 +186,6 @@
                         </form>
                     
                     </td>
-                
                 </tr>
             </c:forEach>
         </table>

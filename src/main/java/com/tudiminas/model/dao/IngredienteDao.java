@@ -9,23 +9,23 @@ public class IngredienteDao extends GenericDAO<Ingrediente> {
 
     public void salvarIngrediente(Ingrediente objIngrediente) {
         String sql = "INSERT INTO tb_ingredientes(nome_ingrediente, unidade_medida, estoque_atual, estoque_minimo, custo_unitario) VALUES(?,?,?,?,?)";
-        this.save(sql, new Object[]{objIngrediente.getNome_ingrediente(),objIngrediente.getUnidade_medida(),objIngrediente.getEstoque_atual(),objIngrediente.getEstoque_minimo(),objIngrediente.getCusto_unitario()});
+        this.save(sql, objIngrediente.getNome_ingrediente(),objIngrediente.getUnidade_medida(),objIngrediente.getEstoque_atual(),objIngrediente.getEstoque_minimo(),objIngrediente.getCusto_unitario());
     }
 
     public void alterarIngrediente(Ingrediente objIngrediente) {
         String sql = "UPDATE tb_ingredientes SET nome_ingrediente=?, unidade_medida=?, estoque_atual=?, estoque_minimo=?, custo_unitario=? WHERE id_ingrediente=?";
-        this.save(sql, new Object[]{objIngrediente.getNome_ingrediente(),objIngrediente.getUnidade_medida(),objIngrediente.getEstoque_atual(),objIngrediente.getEstoque_minimo(),objIngrediente.getCusto_unitario(),objIngrediente.getId_ingrediente()});
+        this.save(sql, objIngrediente.getNome_ingrediente(),objIngrediente.getUnidade_medida(),objIngrediente.getEstoque_atual(),objIngrediente.getEstoque_minimo(),objIngrediente.getCusto_unitario(),objIngrediente.getId_ingrediente());
 
     }
 
     public void excluirIngrediente(Ingrediente objIngrediente) {
         String sql = "DELETE FROM tb_ingredientes WHERE id_ingrediente=?";
-        this.save(sql, new Object[]{objIngrediente.getId_ingrediente()});
+        this.save(sql, objIngrediente.getId_ingrediente());
     }
 
     public Ingrediente buscarIngredientePorId(int id) {
         String sql = "SELECT * FROM tb_ingredientes WHERE id_ingrediente=?";
-        return (Ingrediente) this.buscarPorId(sql, new IngredienteRowMapper(), new Object[]{id});
+        return (Ingrediente) this.buscarPorId(sql, new IngredienteRowMapper(), id);
     }
 
     public List<Ingrediente> buscarTodosIngredientes() {

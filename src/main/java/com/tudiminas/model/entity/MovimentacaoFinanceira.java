@@ -9,8 +9,7 @@ public class MovimentacaoFinanceira {
   private String tipo_movimentacao;
   private Double valor;
   private String descricao;
-  private Pedido pedido = new Pedido();
-  private Compra compra = new Compra();
+  private TransacaoComercial transacao = new TransacaoComercial();
   private String forma_pagamento;
 
   public Integer getId_movimentacao() {
@@ -53,12 +52,12 @@ public class MovimentacaoFinanceira {
     this.descricao = descricao;
   }
 
-  public Compra getCompra() {
-    return compra;
+  public TransacaoComercial getTransacao() {
+    return transacao;
   }
 
-  public void setCompra(Compra compra) {
-    this.compra = compra;
+  public void setTransacao(TransacaoComercial transacao) {
+    this.transacao = transacao;
   }
 
   public String getForma_pagamento() {
@@ -69,11 +68,45 @@ public class MovimentacaoFinanceira {
     this.forma_pagamento = forma_pagamento;
   }
 
-  public Pedido getPedido() {
-    return pedido;
+  @Deprecated
+  public Compra getCompra() {
+    if (transacao != null && transacao.isCompra()) {
+      Compra c = new Compra();
+      c.setId_compra(transacao.getId_transacao());
+      c.setNumero_nota_fiscal(transacao.getNumero_documento());
+      c.setValor_total(transacao.getValor_total());
+      return c;
+    }
+    return null;
   }
 
+  @Deprecated
+  public void setCompra(Compra compra) {
+    if (compra != null) {
+      this.transacao.setId_transacao(compra.getId_compra());
+      this.transacao.setTipo_transacao("compra");
+      this.transacao.setNumero_documento(compra.getNumero_nota_fiscal());
+      this.transacao.setValor_total(compra.getValor_total());
+    }
+  }
+
+  @Deprecated
+  public Pedido getPedido() {
+    if (transacao != null && transacao.isVenda()) {
+      Pedido p = new Pedido();
+      p.setId_pedido(transacao.getId_transacao());
+      p.setValor_total(transacao.getValor_total());
+      return p;
+    }
+    return null;
+  }
+
+  @Deprecated
   public void setPedido(Pedido pedido) {
-    this.pedido = pedido;
+    if (pedido != null) {
+      this.transacao.setId_transacao(pedido.getId_pedido());
+      this.transacao.setTipo_transacao("venda");
+      this.transacao.setValor_total(pedido.getValor_total());
+    }
   }
 }

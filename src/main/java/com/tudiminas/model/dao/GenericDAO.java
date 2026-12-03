@@ -10,17 +10,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenericDAO<T> {
-    private int lastId;
-
-    public int getLastId() {
-        return lastId;
-    }
-
     private ConnectionFactory connectionFactory = ConnectionFactory.getInstance();
 
-    public void save(String comandoSql, Object... parametros) {
+    /**
+     * Executa um INSERT/UPDATE/DELETE e retorna a chave gerada (auto-increment) quando houver,
+     * ou 0 caso nao seja um INSERT sem chaves geradas. Retornar o id em vez de guardá-lo em um
+     * campo de instancia evita que chamadas concorrentes (servlet multithread) troquem ids umas
+     * com as outras.
+     */
+    public int save(String comandoSql, Object... parametros) {
         Connection con = null;
         PreparedStatement pstmt = null;
+        int generatedId = 0;
         try {
             con = connectionFactory.getConnection();
             pstmt = con.prepareStatement(comandoSql, PreparedStatement.RETURN_GENERATED_KEYS);
@@ -36,21 +37,21 @@ public class GenericDAO<T> {
             if (affectedRows > 0) {
                 ResultSet rs = pstmt.getGeneratedKeys();
                 if (rs.next()) {
-                    lastId = rs.getInt(1);
-                    System.out.println("Ultimo id gerado: " + lastId);
+                    generatedId = rs.getInt(1);
                 }
                 System.out.println("SAVE SUCESSO!");
             } else {
                 System.out.println("SAVE NÃO EXECUTOU!");
             }
+            return generatedId;
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erro ao executar save: " + e.getMessage(), e);
         } finally {
             try {
                 if (pstmt != null) pstmt.close();
                 if (con != null) con.close();
             } catch (SQLException e) {
-                e.printStackTrace();
+                throw new RuntimeException("Erro ao fechar recursos (save): " + e.getMessage(), e);
             }
         }
     }
@@ -71,14 +72,14 @@ public class GenericDAO<T> {
                 entidades.add(rowMapper.mapRow(rs));
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erro ao executar buscarTodos: " + e.getMessage(), e);
         } finally {
             try {
                 if (rs != null) rs.close();
                 if (pstmt != null) pstmt.close();
                 if (con != null) con.close();
             } catch (SQLException e) {
-                e.printStackTrace();
+                throw new RuntimeException("Erro ao fechar recursos (buscarTodos): " + e.getMessage(), e);
             }
         }
         return entidades;
@@ -104,14 +105,14 @@ public class GenericDAO<T> {
                 entidade = rowMapper.mapRow(rs);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erro ao executar buscarPorId: " + e.getMessage(), e);
         } finally {
             try {
                 if (rs != null) rs.close();
                 if (pstmt != null) pstmt.close();
                 if (con != null) con.close();
             } catch (SQLException e) {
-                e.printStackTrace();
+                throw new RuntimeException("Erro ao fechar recursos (buscarPorId): " + e.getMessage(), e);
             }
         }
         return entidade;

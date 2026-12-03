@@ -2,7 +2,7 @@
 <project name="maven-antrun-" default="main">
   <target name="main">
     <exec executable="cp">
-      <arg value="/home/loki/Documentos/RestauranteDelivery/target/Restaurante.war" />
+      <arg value="/home/loki/Projetos/RestauranteDelivery/target/Restaurante.war" />
       <arg value="/opt/glassfish/glassfish/domains/domain1/autodeploy/" />
     </exec>
     <echo message="Deployed! http://localhost:8080/Restaurante" />

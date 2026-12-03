@@ -21,14 +21,6 @@ import java.util.List;
 @WebServlet(WebConstant.BASE_PATH + "/ReceitaIngredienteController")
 public class ReceitaIngredienteController extends HttpServlet {
 
-    String id_receita_ingrediente;
-    String id_receita;
-    String id_ingrediente;
-    String id_semi_produto;
-    String quantidade;
-    String unidade_medida;
-
-    private ReceitaIngrediente objReceitaIngrediente;
     private ReceitaIngredienteDao objReceitaIngredienteDao;
     private ReceitaDao objReceitaDao;
     private IngredienteDao objIngredienteDao;
@@ -36,7 +28,6 @@ public class ReceitaIngredienteController extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        this.objReceitaIngrediente = new ReceitaIngrediente();
         this.objReceitaIngredienteDao = new ReceitaIngredienteDao();
         this.objReceitaDao = new ReceitaDao();
         this.objIngredienteDao = new IngredienteDao();
@@ -51,28 +42,32 @@ public class ReceitaIngredienteController extends HttpServlet {
                 opcao = "cadastrar";
             }
 
-            this.id_receita_ingrediente = rq.getParameter("id_receita_ingrediente");
-            this.id_receita = rq.getParameter("id_receita");
-            this.id_ingrediente = rq.getParameter("id_ingrediente");
-            this.id_semi_produto = rq.getParameter("id_semi_produto");
-            this.quantidade = rq.getParameter("quantidade");
-            this.unidade_medida = rq.getParameter("unidade_medida");
+            // Parametros lidos em variaveis locais (thread-safe): servlets sao multithread
+            String id_receita_ingrediente = rq.getParameter("id_receita_ingrediente");
+            String id_receita = rq.getParameter("id_receita");
+            String id_ingrediente = rq.getParameter("id_ingrediente");
+            String id_semi_produto = rq.getParameter("id_semi_produto");
+            String quantidade = rq.getParameter("quantidade");
+            String unidade_medida = rq.getParameter("unidade_medida");
 
             switch (opcao) {
                 case "cadastrar":
-                    this.cadastrar(rq, rp);
+                    this.cadastrar(rq, rp, id_receita, id_ingrediente, id_semi_produto, quantidade, unidade_medida);
                     break;
                 case "confirmarAlterar":
-                    this.confirmarAlterar(rq, rp);
+                    this.confirmarAlterar(rq, rp, id_receita_ingrediente, id_receita, id_ingrediente,
+                        id_semi_produto, quantidade, unidade_medida);
                     break;
                 case "executarAlterar":
-                    this.executarAlterar(rq, rp);
+                    this.executarAlterar(rq, rp, id_receita_ingrediente, id_receita, id_ingrediente,
+                        id_semi_produto, quantidade, unidade_medida);
                     break;
                 case "confirmarExcluir":
-                    this.confirmarExcluir(rq, rp);
+                    this.confirmarExcluir(rq, rp, id_receita_ingrediente, id_receita, id_ingrediente,
+                        id_semi_produto, quantidade, unidade_medida);
                     break;
                 case "executarExcluir":
-                    this.executarExcluir(rq, rp);
+                    this.executarExcluir(rq, rp, id_receita_ingrediente);
                     break;
                 case "cancelar":
                     this.cancelar(rq, rp);
@@ -84,72 +79,92 @@ public class ReceitaIngredienteController extends HttpServlet {
             rp.getWriter().println("Erro: " + NFE.getMessage());
         } catch (IllegalArgumentException IAE) {
             rp.getWriter().println("Erro: " + IAE.getMessage());
+        } catch (Exception e) {
+            rp.getWriter().println("Erro inesperado: " + e.getMessage());
         }
     }
 
-    protected void cadastrar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        this.objReceitaIngrediente.setId_receita(Integer.parseInt(this.id_receita));
-        if (this.id_ingrediente != null && !this.id_ingrediente.isEmpty() && !this.id_ingrediente.equals("0")) {
-            this.objReceitaIngrediente.setId_ingrediente(Integer.parseInt(this.id_ingrediente));
+    protected void cadastrar(HttpServletRequest request, HttpServletResponse response,
+                             String id_receita, String id_ingrediente, String id_semi_produto,
+                             String quantidade, String unidade_medida)
+        throws ServletException, IOException {
+        ReceitaIngrediente objReceitaIngrediente = new ReceitaIngrediente();
+        objReceitaIngrediente.setId_receita(Integer.parseInt(id_receita));
+        if (id_ingrediente != null && !id_ingrediente.isEmpty() && !id_ingrediente.equals("0")) {
+            objReceitaIngrediente.setId_ingrediente(Integer.parseInt(id_ingrediente));
         }
-        if (this.id_semi_produto != null && !this.id_semi_produto.isEmpty() && !this.id_semi_produto.equals("0")) {
-            this.objReceitaIngrediente.setId_semi_produto(Integer.parseInt(this.id_semi_produto));
+        if (id_semi_produto != null && !id_semi_produto.isEmpty() && !id_semi_produto.equals("0")) {
+            objReceitaIngrediente.setId_semi_produto(Integer.parseInt(id_semi_produto));
         }
-        this.objReceitaIngrediente.setQuantidade(Double.parseDouble(this.quantidade));
-        this.objReceitaIngrediente.setUnidade_medida(this.unidade_medida);
-        this.objReceitaIngredienteDao.salvarReceitaIngrediente(this.objReceitaIngrediente);
+        objReceitaIngrediente.setQuantidade(Double.parseDouble(quantidade));
+        objReceitaIngrediente.setUnidade_medida(unidade_medida);
+        this.objReceitaIngredienteDao.salvarReceitaIngrediente(objReceitaIngrediente);
         request.setAttribute("mensagem", "Item da receita cadastrado com sucesso!");
         this.encaminharPagina(request, response);
     }
 
-    protected void confirmarAlterar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void confirmarAlterar(HttpServletRequest request, HttpServletResponse response,
+                                    String id_receita_ingrediente, String id_receita, String id_ingrediente,
+                                    String id_semi_produto, String quantidade, String unidade_medida)
+        throws ServletException, IOException {
         request.setAttribute("opcao", "executarAlterar");
-        request.setAttribute("id_receita_ingrediente", this.id_receita_ingrediente);
-        request.setAttribute("id_receita", this.id_receita);
-        request.setAttribute("id_ingrediente", this.id_ingrediente);
-        request.setAttribute("id_semi_produto", this.id_semi_produto);
-        request.setAttribute("quantidade", this.quantidade);
-        request.setAttribute("unidade_medida", this.unidade_medida);
+        request.setAttribute("id_receita_ingrediente", id_receita_ingrediente);
+        request.setAttribute("id_receita", id_receita);
+        request.setAttribute("id_ingrediente", id_ingrediente);
+        request.setAttribute("id_semi_produto", id_semi_produto);
+        request.setAttribute("quantidade", quantidade);
+        request.setAttribute("unidade_medida", unidade_medida);
         request.setAttribute("mensagem", "Edite os dados e clique no botão Salvar");
         this.encaminharPagina(request, response);
     }
 
-    protected void executarAlterar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        this.objReceitaIngrediente.setId_receita_ingrediente(Integer.parseInt(this.id_receita_ingrediente));
-        this.objReceitaIngrediente.setId_receita(Integer.parseInt(this.id_receita));
-        if (this.id_ingrediente != null && !this.id_ingrediente.isEmpty() && !this.id_ingrediente.equals("0")) {
-            this.objReceitaIngrediente.setId_ingrediente(Integer.parseInt(this.id_ingrediente));
+    protected void executarAlterar(HttpServletRequest request, HttpServletResponse response,
+                                   String id_receita_ingrediente, String id_receita, String id_ingrediente,
+                                   String id_semi_produto, String quantidade, String unidade_medida)
+        throws ServletException, IOException {
+        ReceitaIngrediente objReceitaIngrediente = new ReceitaIngrediente();
+        objReceitaIngrediente.setId_receita_ingrediente(Integer.parseInt(id_receita_ingrediente));
+        objReceitaIngrediente.setId_receita(Integer.parseInt(id_receita));
+        if (id_ingrediente != null && !id_ingrediente.isEmpty() && !id_ingrediente.equals("0")) {
+            objReceitaIngrediente.setId_ingrediente(Integer.parseInt(id_ingrediente));
         }
-        if (this.id_semi_produto != null && !this.id_semi_produto.isEmpty() && !this.id_semi_produto.equals("0")) {
-            this.objReceitaIngrediente.setId_semi_produto(Integer.parseInt(this.id_semi_produto));
+        if (id_semi_produto != null && !id_semi_produto.isEmpty() && !id_semi_produto.equals("0")) {
+            objReceitaIngrediente.setId_semi_produto(Integer.parseInt(id_semi_produto));
         }
-        this.objReceitaIngrediente.setQuantidade(Double.parseDouble(this.quantidade));
-        this.objReceitaIngrediente.setUnidade_medida(this.unidade_medida);
-        this.objReceitaIngredienteDao.alterarReceitaIngrediente(this.objReceitaIngrediente);
+        objReceitaIngrediente.setQuantidade(Double.parseDouble(quantidade));
+        objReceitaIngrediente.setUnidade_medida(unidade_medida);
+        this.objReceitaIngredienteDao.alterarReceitaIngrediente(objReceitaIngrediente);
         request.setAttribute("mensagem", "Item da receita alterado com sucesso!");
         this.encaminharPagina(request, response);
     }
 
-    protected void confirmarExcluir(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void confirmarExcluir(HttpServletRequest request, HttpServletResponse response,
+                                    String id_receita_ingrediente, String id_receita, String id_ingrediente,
+                                    String id_semi_produto, String quantidade, String unidade_medida)
+        throws ServletException, IOException {
         request.setAttribute("opcao", "executarExcluir");
-        request.setAttribute("id_receita_ingrediente", this.id_receita_ingrediente);
-        request.setAttribute("id_receita", this.id_receita);
-        request.setAttribute("id_ingrediente", this.id_ingrediente);
-        request.setAttribute("id_semi_produto", this.id_semi_produto);
-        request.setAttribute("quantidade", this.quantidade);
-        request.setAttribute("unidade_medida", this.unidade_medida);
+        request.setAttribute("id_receita_ingrediente", id_receita_ingrediente);
+        request.setAttribute("id_receita", id_receita);
+        request.setAttribute("id_ingrediente", id_ingrediente);
+        request.setAttribute("id_semi_produto", id_semi_produto);
+        request.setAttribute("quantidade", quantidade);
+        request.setAttribute("unidade_medida", unidade_medida);
         request.setAttribute("mensagem", "Clique no botão Salvar para excluir");
         this.encaminharPagina(request, response);
     }
 
-    protected void executarExcluir(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        this.objReceitaIngrediente.setId_receita_ingrediente(Integer.parseInt(this.id_receita_ingrediente));
-        this.objReceitaIngredienteDao.excluirReceitaIngrediente(this.objReceitaIngrediente);
+    protected void executarExcluir(HttpServletRequest request, HttpServletResponse response,
+                                   String id_receita_ingrediente)
+        throws ServletException, IOException {
+        ReceitaIngrediente objReceitaIngrediente = new ReceitaIngrediente();
+        objReceitaIngrediente.setId_receita_ingrediente(Integer.parseInt(id_receita_ingrediente));
+        this.objReceitaIngredienteDao.excluirReceitaIngrediente(objReceitaIngrediente);
         request.setAttribute("mensagem", "Item da receita excluído com sucesso!");
         this.encaminharPagina(request, response);
     }
 
-    protected void cancelar(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void cancelar(HttpServletRequest request, HttpServletResponse response)
+        throws ServletException, IOException {
         request.setAttribute("opcao", "cadastrar");
         request.setAttribute("id_receita_ingrediente", "");
         request.setAttribute("id_receita", "0");
@@ -165,12 +180,12 @@ public class ReceitaIngredienteController extends HttpServlet {
         List<Receita> listaReceitas = this.objReceitaDao.buscarTodasReceitas();
         List<Ingrediente> listaIngredientes = this.objIngredienteDao.buscarTodosIngredientes();
         List<SemiProduto> listaSemiProdutos = this.objSemiProdutoDao.buscarTodos();
-        
+
         request.setAttribute("listaReceitaIngredientes", listaReceitaIngredientes);
         request.setAttribute("listaReceitas", listaReceitas);
         request.setAttribute("listaIngredientes", listaIngredientes);
         request.setAttribute("listaSemiProdutos", listaSemiProdutos);
-        
+
         RequestDispatcher dispatcher = request.getRequestDispatcher("/CadastroReceitaIngrediente.jsp");
         dispatcher.forward(request, response);
     }

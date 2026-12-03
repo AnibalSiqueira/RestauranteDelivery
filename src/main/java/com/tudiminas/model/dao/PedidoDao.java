@@ -42,7 +42,8 @@ public class PedidoDao extends GenericDAO<Pedido> {
             Pedido p = new Pedido();
 
             p.setId_pedido(rs.getInt("id_pedido"));
-            p.setData_hora_pedido(rs.getTimestamp("data_hora_pedido").toLocalDateTime());
+            java.sql.Timestamp tsPedido = rs.getTimestamp("data_hora_pedido");
+            p.setData_hora_pedido(tsPedido != null ? tsPedido.toLocalDateTime() : null);
             p.setNome_cliente(rs.getString("nome_cliente"));
             p.setTelefone_cliente(rs.getString("telefone_cliente"));
             p.setEndereco_entrega(rs.getString("endereco_entrega"));

@@ -48,7 +48,8 @@ public void excluirCompra(Compra objCompra) {
 
       c.setId_compra(rs.getInt("id_compra"));
       c.setFornecedor(fd.buscarFornecedorPorId(rs.getInt("id_fornecedor")));
-      c.setData_compra(rs.getTimestamp("data_compra").toLocalDateTime());
+      java.sql.Timestamp tsCompra = rs.getTimestamp("data_compra");
+      c.setData_compra(tsCompra != null ? tsCompra.toLocalDateTime() : null);
       c.setValor_total(rs.getDouble("valor_total"));
       c.setNumero_nota_fiscal(rs.getString("numero_nota_fiscal"));
       c.setStatus_compra(rs.getString("status_compra"));

@@ -1,5 +1,19 @@
-#IDEs folders
-*.idea
-*.vscode
+# IDEs e configuracoes de ferramenta
+.idea/
+.vscode/
+.settings/
+.project
 
-*.gitignore
+# Artefatos de build (Maven)
+target/
+*.class
+
+# Logs da aplicacao
+log.txt
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos temporarios
+*.tmp

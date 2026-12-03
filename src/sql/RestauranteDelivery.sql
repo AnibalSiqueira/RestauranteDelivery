@@ -120,18 +120,29 @@ CREATE TABLE if NOT EXISTS tb_itens_pedido(
    FOREIGN KEY (id_produto) REFERENCES tb_produtos(id_produto)
 ) ENGINE = INNODB CHARACTER SET UTF8MB4 COLLATE UTF8MB4_UNICODE_CI;
 
-CREATE TABLE if NOT EXISTS tb_movimentacao_financeira(
-	id_movimentacao INT NOT NULL AUTO_INCREMENT,
-   data_hora_movimentacao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-   tipo_movimentacao VARCHAR(20) NOT NULL,
-   valor DECIMAL(10,2) NOT NULL,
-   descricao VARCHAR(300),
-   id_pedido INT,
-   id_compra INT,
-   forma_pagamento VARCHAR(50),
-   PRIMARY KEY (id_movimentacao),
-   FOREIGN KEY (id_pedido) REFERENCES tb_pedidos(id_pedido),
-   FOREIGN KEY (id_compra) REFERENCES tb_compras(id_compra)
+CREATE TABLE if NOT EXISTS tb_transacoes_comerciais(
+    id_transacao INT NOT NULL AUTO_INCREMENT,
+    tipo_transacao VARCHAR(20) NOT NULL,
+    id_parte_relacionada INT,
+    data_transacao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    valor_total DECIMAL(10,2) NOT NULL DEFAULT 0,
+    numero_documento VARCHAR(50),
+    status_transacao VARCHAR(50) NOT NULL DEFAULT 'pendente',
+    forma_pagamento VARCHAR(50),
+    observacao TEXT,
+    PRIMARY KEY (id_transacao)
+) ENGINE = INNODB CHARACTER SET UTF8MB4 COLLATE UTF8MB4_UNICODE_CI;
+
+CREATE TABLE if NOT EXISTS tb_itens_transacao(
+    id_item_transacao INT NOT NULL AUTO_INCREMENT,
+    id_transacao INT NOT NULL,
+    id_produto_ingrediente INT NOT NULL,
+    tipo_item VARCHAR(20) NOT NULL,
+    quantidade DECIMAL(10,3) NOT NULL,
+    unidade_medida VARCHAR(20) NOT NULL,
+    preco_unitario DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (id_item_transacao),
+    FOREIGN KEY (id_transacao) REFERENCES tb_transacoes_comerciais(id_transacao)
 ) ENGINE = INNODB CHARACTER SET UTF8MB4 COLLATE UTF8MB4_UNICODE_CI;
 
 CREATE TABLE if NOT EXISTS tb_log(
@@ -142,4 +153,37 @@ CREATE TABLE if NOT EXISTS tb_log(
    descricao_log TEXT,
    usuario_log VARCHAR(100),
    PRIMARY KEY (id_log)
+) ENGINE = INNODB CHARACTER SET UTF8MB4 COLLATE UTF8MB4_UNICODE_CI;
+
+CREATE TABLE if NOT EXISTS tb_movimentacao_financeira(
+	id_movimentacao INT NOT NULL AUTO_INCREMENT,
+   data_hora_movimentacao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+   tipo_movimentacao VARCHAR(20) NOT NULL,
+   valor DECIMAL(10,2) NOT NULL,
+   descricao VARCHAR(300),
+   id_transacao INT,
+   forma_pagamento VARCHAR(50),
+   PRIMARY KEY (id_movimentacao),
+   FOREIGN KEY (id_transacao) REFERENCES tb_transacoes_comerciais(id_transacao)
+) ENGINE = INNODB CHARACTER SET UTF8MB4 COLLATE UTF8MB4_UNICODE_CI;
+
+CREATE TABLE if NOT EXISTS tb_usuarios(
+	id_usuario INT NOT NULL AUTO_INCREMENT,
+   nome_usuario VARCHAR(200) NOT NULL,
+   email_usuario VARCHAR(200) NOT NULL UNIQUE,
+   senha_hash VARCHAR(255) NOT NULL,
+   papel VARCHAR(20) NOT NULL DEFAULT 'CLIENTE',
+   ativo TINYINT(1) NOT NULL DEFAULT 1,
+   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+   PRIMARY KEY (id_usuario)
+) ENGINE = INNODB CHARACTER SET UTF8MB4 COLLATE UTF8MB4_UNICODE_CI;
+
+CREATE TABLE if NOT EXISTS tb_password_reset_tokens(
+	id_token INT NOT NULL AUTO_INCREMENT,
+   id_usuario INT NOT NULL,
+   token VARCHAR(255) NOT NULL UNIQUE,
+   expiracao DATETIME NOT NULL,
+   usado TINYINT(1) NOT NULL DEFAULT 0,
+   PRIMARY KEY (id_token),
+   FOREIGN KEY (id_usuario) REFERENCES tb_usuarios(id_usuario)
 ) ENGINE = INNODB CHARACTER SET UTF8MB4 COLLATE UTF8MB4_UNICODE_CI;
