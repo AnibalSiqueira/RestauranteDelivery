@@ -7,18 +7,17 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
         <!-- CSS -->
-        <link rel="stylesheet" href="css/bootstrap-css/bootstrap.css" />
-        <link rel="stylesheet" href="css/styles.css" />
-        <link rel="stylesheet" href="css/menu.css" />
-        <link rel="stylesheet" href="css/admuserspace.css" />
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/bootstrap-css/bootstrap.css" />
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css" />
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/menu.css" />
 
         <!-- JS -->
-        <script src="js/bootstrap-js/bootstrap.bundle.js"></script>
+        <script src="${pageContext.request.contextPath}/js/bootstrap-js/bootstrap.bundle.js"></script>
 
         <title>Restaurante Delivery</title>
 
         <!-- Favicon -->
-        <link rel="icon" type="image/svg+xml" href="images/tudiminas_icon.svg" />
+        <link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/images/tudiminas_icon.svg" />
 
     </head>
     <body>

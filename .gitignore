@@ -1,19 +1,17 @@
-# IDEs e configuracoes de ferramenta
-.idea/
-.vscode/
-.settings/
-.project
-
-# Artefatos de build (Maven)
+# Build output
 target/
-*.class
+*.war
 
-# Logs da aplicacao
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Logs
 log.txt
 
-# Sistema operacional
-.DS_Store
-Thumbs.db
-
-# Arquivos temporarios
-*.tmp
+# Environment files (never commit real .env)
+.env

@@ -82,7 +82,7 @@
             ${mensagem}
         </h2>
 
-        <table border="2" class="tabled">
+        <table class="table">
         
             <c:if test="${not empty listaClientes}">
                 <tr>

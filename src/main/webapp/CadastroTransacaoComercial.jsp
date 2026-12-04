@@ -328,7 +328,7 @@
             </div>
 
             <!-- Lista de Transações -->
-            <table border="2" class="tabled">
+            <table class="table">
                 <c:if test="${not empty listaTransacoes}">
                     <tr>
                         <th>CÓDIGO</th>

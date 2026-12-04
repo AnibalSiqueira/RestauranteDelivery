@@ -1,24 +1,6 @@
 @import url(styles.css);
 
-/* Start left-panel */
-/**
-Todo: make the commented code work.
-*/
-/* .left-panel {
-    display: flex;
-    flex-direction: column;
-    align-items: middle;
-    justify-content: middle;
-    background-color: var(--very-dark-orange);
-    width: 20vw;
-    height: 100vh;
-}
-
-.right-panel {
-    width: 80vw;
-    height: 100vh;
-    background-color: yellow;
-} */
+/* Start left-panel (sidebar menu) */
 .left-panel {
     position: fixed;
     left: 0;
@@ -26,42 +8,41 @@ Todo: make the commented code work.
     width: 20vw;
     height: 100vh;
     background-color: var(--very-dark-orange);
-    /* remove display:flex alignment for now, add back after layout works */
+    color: var(--white);
+    overflow-y: auto;
+    z-index: 100;
 }
 
 .right-panel {
     margin-left: 20vw;
     min-height: 100vh;
+    padding: 2rem;
 }
-
 
 .line {
     width: 90%;
     background-color: var(--orange);
     height: 0.063rem;
-    margin-left: 0.667rem;
+    margin: 1rem auto;
 }
 
 /* Start top section */
 .top-section {
-    height: 15%;
+    height: auto;
     width: 100%;
+    padding: 1.5rem 1rem;
+    text-align: center;
 }
 
 .top-section img {
-    height: 83%;
-    width: auto;
+    max-width: 80%;
+    height: auto;
 }
 
 /* Start middle section */
 .middle-section {
-    height: 70%;
     width: 100%;
     color: var(--white);
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    text-align: start;
     text-transform: uppercase;
 }
 
@@ -76,25 +57,37 @@ Todo: make the commented code work.
 
 .side-menu ul {
     list-style-type: none;
+    padding: 0;
+    margin: 0;
 }
 
 .side-menu ul li {
-    height: 1.5rem;
     width: 100%;
     margin-top: 0.5rem;
-    margin-bottom: 1.1338rem;
+    margin-bottom: 0.5rem;
     padding-top: 0.5rem;
-    padding-bottom: 1.1338rem;
+    padding-bottom: 0.5rem;
 }
 
 .side-menu ul li a {
     text-decoration: none;
     color: var(--white);
-    margin: 0;
+    display: block;
+    padding: 0.5rem 1rem;
+}
+
+.side-menu ul li a:hover {
+    background-color: var(--light-orange);
+    color: var(--very-dark-orange);
 }
 
 .dropdown-menu {
     background-color: var(--orange);
+}
+
+.dropdown-item {
+    color: var(--black);
+    padding: 0.5rem 1rem;
 }
 
 .dropdown-item:hover {
@@ -104,6 +97,7 @@ Todo: make the commented code work.
 
 /* Start bottom section */
 .bottom-section {
-    height: 15%;
+    height: auto;
     width: 100%;
+    padding: 1rem;
 }

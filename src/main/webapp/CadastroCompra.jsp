@@ -1,6 +1,6 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<DOCTYPE html>
+<!DOCTYPE html>
 <html>
   <head>
 
@@ -90,7 +90,7 @@
             ${mensagem}
         </h2>
 
-        <table border="2" class="tabled">
+        <table class="table">
         
             <c:if test="${not empty listaCompra}">
                 <tr>
