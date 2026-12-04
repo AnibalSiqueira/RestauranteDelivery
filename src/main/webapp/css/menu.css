@@ -1,6 +1,10 @@
 @import url(styles.css);
 
-/* Start left-panel (sidebar menu) */
+/* ============================================================
+   SIDEBAR MENU (menu.jsp)
+   ============================================================ */
+
+/* Left-panel (the sidebar itself) */
 .left-panel {
     position: fixed;
     left: 0;
@@ -11,6 +15,8 @@
     color: var(--white);
     overflow-y: auto;
     z-index: 100;
+    display: flex;
+    flex-direction: column;
 }
 
 .right-panel {
@@ -26,12 +32,13 @@
     margin: 1rem auto;
 }
 
-/* Start top section */
+/* Top section */
 .top-section {
     height: auto;
     width: 100%;
     padding: 1.5rem 1rem;
     text-align: center;
+    flex-shrink: 0;
 }
 
 .top-section img {
@@ -39,65 +46,158 @@
     height: auto;
 }
 
-/* Start middle section */
+/* Middle section */
 .middle-section {
     width: 100%;
     color: var(--white);
     text-transform: uppercase;
+    flex: 1;
+    overflow-y: auto;
 }
 
 .middle-section nav {
     margin-bottom: 1rem;
 }
 
+.middle-section label {
+    display: block;
+    color: var(--light-orange);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 1rem 0 0.5rem 0;
+    padding-left: 0.5rem;
+}
+
+/* Side menu */
 .side-menu {
     width: 100%;
     font-size: 1.3rem;
 }
 
-.side-menu ul {
+.side-menu ul.column-menu {
     list-style-type: none;
     padding: 0;
     margin: 0;
 }
 
-.side-menu ul li {
+.side-menu ul.column-menu li {
     width: 100%;
-    margin-top: 0.5rem;
-    margin-bottom: 0.5rem;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
+    margin: 0.25rem 0;
 }
 
-.side-menu ul li a {
+.side-menu ul.column-menu li a {
     text-decoration: none;
     color: var(--white);
     display: block;
-    padding: 0.5rem 1rem;
+    padding: 0.625rem 1rem;
+    font-size: 1rem;
+    transition: all 0.2s ease;
 }
 
-.side-menu ul li a:hover {
+.side-menu ul.column-menu li a:hover,
+.side-menu ul.column-menu li a:focus {
     background-color: var(--light-orange);
     color: var(--very-dark-orange);
 }
 
-.dropdown-menu {
-    background-color: var(--orange);
+/* Dropdown toggle */
+.dropdown-toggle {
+    color: var(--white) !important;
+    text-decoration: none !important;
+    width: 100%;
+    display: block;
+    padding: 0.625rem 1rem;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 1rem;
 }
 
-.dropdown-item {
-    color: var(--black);
-    padding: 0.5rem 1rem;
-}
-
-.dropdown-item:hover {
+.dropdown-toggle:hover {
     background-color: var(--light-orange);
-    border-left: 0.177rem solid var(--dark-orange);
+    color: var(--very-dark-orange);
 }
 
-/* Start bottom section */
+.dropdown-toggle::after {
+    display: none;
+}
+
+/* Dropdown menu */
+ul.dropdown-menu {
+    background-color: var(--orange);
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    position: static;
+    float: none;
+    width: 100%;
+    display: none; /* hidden by default, shown via JS or hover */
+}
+
+ul.dropdown-menu.show {
+    display: block;
+}
+
+ul.dropdown-menu li {
+    width: 100%;
+    margin: 0;
+}
+
+ul.dropdown-menu li a.dropdown-item {
+    color: var(--black);
+    background-color: var(--light-orange);
+    padding: 0.5rem 1rem 0.5rem 1.5rem;
+    display: block;
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--orange);
+}
+
+ul.dropdown-menu li a.dropdown-item:hover {
+    background-color: var(--light-orange);
+    color: var(--very-dark-orange);
+    border-left: 0.177rem solid var(--dark-orange);
+    padding-left: 1.75rem;
+}
+
+/* Column menu (used by side-menu ul) */
+.column-menu {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Bottom section */
 .bottom-section {
     height: auto;
     width: 100%;
     padding: 1rem;
+    flex-shrink: 0;
+}
+
+/* Override Bootstrap's collapse default (display: none) for the sidebar context */
+.left-panel .collapse {
+    display: none;
+}
+
+.left-panel .collapse.show {
+    display: block;
+}
+
+/* Mobile override */
+@media (max-width: 768px) {
+    .left-panel {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .right-panel {
+        margin-left: 0;
+        padding: 1rem;
+    }
 }
