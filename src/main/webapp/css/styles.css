@@ -104,7 +104,6 @@ p {
     color: var(--dark-gray);
 }
 
-/* Fallback for plain labels */
 label:not(.form-label) {
     display: block;
     margin-bottom: 0.375rem;
@@ -139,10 +138,15 @@ label:not(.form-label) {
     color: var(--black);
 }
 
+textarea.form-control,
+textarea:not(.form-control) {
+    resize: vertical;
+    min-height: 8rem;
+}
+
 /* Fallback styling for form elements without Bootstrap classes */
 input:not(.form-control),
-select:not(.form-select),
-textarea:not(.form-control) {
+select:not(.form-select) {
     width: 100%;
     padding: 0.5rem 0.75rem;
     font-size: 1rem;
@@ -150,12 +154,6 @@ textarea:not(.form-control) {
     border-radius: var(--border-radius);
     background-color: var(--white);
     color: var(--black);
-}
-
-textarea.form-control,
-textarea:not(.form-control) {
-    resize: vertical;
-    min-height: 8rem;
 }
 
 /* Buttons */
