@@ -6,15 +6,15 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 public class ConnectionFactory {
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/delivery?useSSL=false";
-    private static final String DB_DRIVER = "com.mysql.cj.jdbc.Driver";
-    private static final String DB_USER = "Loki";
-    private static final String DB_PASSWORD = "Lo_ki072ll";
+    private static final String DB_URL = System.getenv("DB_URL");
+    private static final String DB_DRIVER = System.getenv("DB_DRIVER") != null ? System.getenv("DB_DRIVER") : "com.mysql.cj.jdbc.Driver";
+    private static final String DB_USER = System.getenv("DB_USER");
+    private static final String DB_PASSWORD = System.getenv("DB_PASSWORD");
     private static ConnectionFactory instance;
 
     private ConnectionFactory() {
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Class.forName(this.DB_DRIVER);
         } catch (ClassNotFoundException var2) {
             throw new RuntimeException("Driver do banco de dados não encontrado.");
         }
@@ -29,7 +29,7 @@ public class ConnectionFactory {
     }
 
     public Connection getConnection() throws SQLException {
-        return DriverManager.getConnection("jdbc:mysql://localhost:3306/bdestudo?useSSL=false", "root", "123456");
+        return DriverManager.getConnection(this.DB_URL, this.DB_USER, this.DB_PASSWORD);
     }
 
     public PreparedStatement getPreparedStatement(String sql) throws SQLException {
