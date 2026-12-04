@@ -111,7 +111,7 @@ public class AuthController extends HttpServlet {
         session.setAttribute("usuarioPapel", usuario.getPapel());
         session.setMaxInactiveInterval(30 * 60); // 30 minutos
 
-        response.sendRedirect(request.getContextPath() + "/menu.jsp");
+        response.sendRedirect(request.getContextPath() + "/AdminUserSpace.jsp");
     }
 
     private void cadastrar(HttpServletRequest request, HttpServletResponse response)

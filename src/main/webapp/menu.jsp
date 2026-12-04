@@ -36,7 +36,7 @@
                 <nav class="side-menu" id="gestao">
                     <ul class="column-menu">
                         <li><a href="#">Estoque</a></li>
-                        <li><a href="#">Relatórios</a></li>
+                        <li><a href="${pageContext.request.contextPath}${URL_BASE}/RelatorioController?acao=listar">Relatórios</a></li>
                         <li><a href="#">Funcionários</a></li>
                     </ul>
                 </nav>
