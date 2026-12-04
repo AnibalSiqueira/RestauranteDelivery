@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="{NS} {SCHEMA}"
+  name="relatorio_7_rh_folha" pageWidth="792" pageHeight="612"
+  columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+  uuid="d0e1a2b3-7777-4c2a-8e9f-7a6b5c4d3e2f">
+  <property name="com.jaspersoft.studio.unit.pageHeight" value="Pixel"/>
+  <property name="com.jaspersoft.studio.unit.pageWidth" value="Pixel"/>
+
+  <queryString><![CDATA[SELECT f.titulo_funcionario AS cargo, f.status_funcionario AS status,
+               COUNT(*) AS qtd_funcionarios, ROUND(AVG(f.salario_funcionario),2) AS salario_medio,
+               ROUND(SUM(f.salario_funcionario),2) AS folha_por_cargo,
+               MIN(f.salario_funcionario) AS salario_min, MAX(f.salario_funcionario) AS salario_max
+          FROM tb_funcionarios f
+         GROUP BY f.titulo_funcionario, f.status_funcionario ORDER BY folha_por_cargo DESC]]></queryString>
+  <title>
+    <band height="70">
+    <textField><reportElement x="20" y="12" width="712" height="26" forecolor="#FFFFFF" backcolor="#1F3864" mode="Opaque"/>
+      <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="DejaVu Sans" size="18" isBold="true"/></textElement>
+      </textField>
+      <staticText><reportElement x="20" y="40" width="712" height="18" forecolor="#D9E2F3"/>
+        <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="DejaVu Sans" size="10" isBold="false"/></textElement>
+        <text><![CDATA[Tudiminas Delivery - RH: Folha de Pagamento por Cargo]]></text>
+    </staticText>
+    <staticText><reportElement x="20" y="40" width="712" height="18" forecolor="#D9E2F3"/>
+      <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="DejaVu Sans" size="10" isBold="false"/></textElement>
+      <text><![CDATA[Custo de pessoal agrupado por cargo e status do funcionario]]></text></staticText>
+    </band>
+  </title>
+  <pageHeader>
+    <band height="25">
+    </band>
+  </pageHeader>
+<detail>
+        <band height="21">
+        </band>
+    </detail>
+</jasperReport>

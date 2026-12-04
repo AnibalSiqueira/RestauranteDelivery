@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="{NS} {SCHEMA}"
+  name="relatorio_2_top_produtos" pageWidth="792" pageHeight="612"
+  columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+  uuid="d0e1a2b3-2222-4c2a-8e9f-7a6b5c4d3e2f">
+  <property name="com.jaspersoft.studio.unit.pageHeight" value="Pixel"/>
+  <property name="com.jaspersoft.studio.unit.pageWidth" value="Pixel"/>
+<parameter name="dataInicial" class="java.sql.Timestamp"/>
+<parameter name="dataFinal" class="java.sql.Timestamp"/>
+  <queryString><![CDATA[SELECT pr.nome_produto AS produto, pr.categoria_produto AS categoria,
+               SUM(ip.quantidade) AS quantidade_vendida,
+               COALESCE(SUM(ip.quantidade * ip.preco_unitario),0) AS receita,
+               COUNT(DISTINCT ip.id_pedido) AS qtd_pedidos
+          FROM tb_itens_pedido ip JOIN tb_produtos pr ON pr.id_produto = ip.id_produto
+          JOIN tb_pedidos p ON p.id_pedido = ip.id_pedido
+         WHERE p.data_hora_pedido BETWEEN $P{dataInicial} AND $P{dataFinal}
+         GROUP BY pr.id_produto, pr.nome_produto, pr.categoria_produto
+         ORDER BY quantidade_vendida DESC LIMIT 10]]></queryString>
+  <title>
+    <band height="70">
+    <textField><reportElement x="20" y="12" width="712" height="26" forecolor="#FFFFFF" backcolor="#1F3864" mode="Opaque"/>
+      <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="DejaVu Sans" size="18" isBold="true"/></textElement>
+      </textField>
+      <staticText><reportElement x="20" y="40" width="712" height="18" forecolor="#D9E2F3"/>
+        <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="DejaVu Sans" size="10" isBold="false"/></textElement>
+        <text><![CDATA[Tudiminas Delivery - Top 10 Produtos Mais Vendidos]]></text>
+    </staticText>
+    <staticText><reportElement x="20" y="40" width="712" height="18" forecolor="#D9E2F3"/>
+      <textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="DejaVu Sans" size="10" isBold="false"/></textElement>
+      <text><![CDATA[Periodo: de 01/01/2024 a 31/12/2024]]></text></staticText>
+    </band>
+  </title>
+  <pageHeader>
+    <band height="25">
+    </band>
+  </pageHeader>
+<detail>
+        <band height="21">
+        </band>
+    </detail>
+</jasperReport>

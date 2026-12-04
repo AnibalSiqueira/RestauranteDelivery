@@ -1,0 +1,103 @@
+@import url(styles.css);
+
+/* Start left-panel (sidebar menu) */
+.left-panel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 20vw;
+    height: 100vh;
+    background-color: var(--very-dark-orange);
+    color: var(--white);
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.right-panel {
+    margin-left: 20vw;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.line {
+    width: 90%;
+    background-color: var(--orange);
+    height: 0.063rem;
+    margin: 1rem auto;
+}
+
+/* Start top section */
+.top-section {
+    height: auto;
+    width: 100%;
+    padding: 1.5rem 1rem;
+    text-align: center;
+}
+
+.top-section img {
+    max-width: 80%;
+    height: auto;
+}
+
+/* Start middle section */
+.middle-section {
+    width: 100%;
+    color: var(--white);
+    text-transform: uppercase;
+}
+
+.middle-section nav {
+    margin-bottom: 1rem;
+}
+
+.side-menu {
+    width: 100%;
+    font-size: 1.3rem;
+}
+
+.side-menu ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.side-menu ul li {
+    width: 100%;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.side-menu ul li a {
+    text-decoration: none;
+    color: var(--white);
+    display: block;
+    padding: 0.5rem 1rem;
+}
+
+.side-menu ul li a:hover {
+    background-color: var(--light-orange);
+    color: var(--very-dark-orange);
+}
+
+.dropdown-menu {
+    background-color: var(--orange);
+}
+
+.dropdown-item {
+    color: var(--black);
+    padding: 0.5rem 1rem;
+}
+
+.dropdown-item:hover {
+    background-color: var(--light-orange);
+    border-left: 0.177rem solid var(--dark-orange);
+}
+
+/* Start bottom section */
+.bottom-section {
+    height: auto;
+    width: 100%;
+    padding: 1rem;
+}

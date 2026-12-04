@@ -1,86 +1,62 @@
 package com.tudiminas.model.dao;
 
-/*
-A classe GenericoDAO<T> é uma classe de Acesso a Dados (Data Access Object, DAO) genérica projetada para
-interagir com um banco de dados usando Java e JDBC. A classe usa genéricos (<T>) para fornecer flexibilidade,
-permitindo que ela seja reutilizada para diversos tipos de objetos de domínio.
-*/
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 
 public class GenericDAO<T> {
-    private  int lastId;
+    private ConnectionFactory connectionFactory = ConnectionFactory.getInstance();
 
-    public  int  getLastId() {
-        return lastId;
-    }
-    private  ConnectionFactory connectionFactory = ConnectionFactory.getInstance();
-    /*
-    Método para inserir,atualizar e excluir registros no banco de dados. Ele aceita uma string SQL e um número variável
-    de parâmetros que são usados para preencher a consulta. O método trata exceções, gerencia recursos e fornece
-    feedback sobre o sucesso da operação.
-    */
-    public void save(String comandoSql, Object... parametros) {
+    /**
+     * Executa um INSERT/UPDATE/DELETE e retorna a chave gerada (auto-increment) quando houver,
+     * ou 0 caso nao seja um INSERT sem chaves geradas. Retornar o id em vez de guardá-lo em um
+     * campo de instancia evita que chamadas concorrentes (servlet multithread) troquem ids umas
+     * com as outras.
+     */
+    public int save(String comandoSql, Object... parametros) {
         Connection con = null;
         PreparedStatement pstmt = null;
+        int generatedId = 0;
         try {
             con = connectionFactory.getConnection();
             pstmt = con.prepareStatement(comandoSql, PreparedStatement.RETURN_GENERATED_KEYS);
             for (int i = 0; i < parametros.length; i++) {
-                if (parametros[i] instanceof Calendar) {
-                    Calendar calendar = (Calendar) parametros[i];
-                    pstmt.setTimestamp(i + 1, new java.sql.Timestamp(calendar.getTimeInMillis()));
+                if (parametros[i] instanceof LocalDateTime) {
+                    LocalDateTime ldt = (LocalDateTime) parametros[i];
+                    pstmt.setTimestamp(i + 1, Timestamp.valueOf(ldt));
                 } else {
                     pstmt.setObject(i + 1, parametros[i]);
                 }
             }
-            /*
-            if (pstmt.executeUpdate() > 0) {
-                  ResultSet rs = pstmt.getGeneratedKeys();// retorna o último idCaixa cadastrado
-                if (rs.next()) {
-                    lastId = rs.getInt(1); //armazena o último id cadastrado
-                }
-                System.out.println("SAVE SUCESSO!");
-            } else {
-                System.out.println("SAVE NÃO EXECUTOU!");
-            }*/
             int affectedRows = pstmt.executeUpdate();
             if (affectedRows > 0) {
-                ResultSet rs = pstmt.getGeneratedKeys(); // Retorna o último ID gerado
+                ResultSet rs = pstmt.getGeneratedKeys();
                 if (rs.next()) {
-                    lastId = rs.getInt(1); // Armazena o último ID gerado
-                    System.out.println("Ultimo id gerado: "+lastId);
+                    generatedId = rs.getInt(1);
                 }
                 System.out.println("SAVE SUCESSO!");
             } else {
                 System.out.println("SAVE NÃO EXECUTOU!");
             }
-
-
+            return generatedId;
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erro ao executar save: " + e.getMessage(), e);
         } finally {
             try {
                 if (pstmt != null) pstmt.close();
                 if (con != null) con.close();
             } catch (SQLException e) {
-                e.printStackTrace();
+                throw new RuntimeException("Erro ao fechar recursos (save): " + e.getMessage(), e);
             }
         }
     }
-    /*
-    public List<T> buscarTodos(String comandoSql, RowMapper<T> rowMapper): Método para recuperar uma lista
-    de objetos de um tipo específico (T) do banco de dados. Utiliza uma interface RowMapper para mapear
-    linhas do ResultSet para objetos de tipo T.
-    */
-    public List<T> buscarTodos(String comandoSql, RowMapper<T> rowMapper) {
+
+    public List<T> buscarTodos(String comandoSql, RowMapper<T> rowMapper, Object... parametros) {
         List<T> entidades = new ArrayList<>();
         Connection con = null;
         PreparedStatement pstmt = null;
@@ -88,27 +64,31 @@ public class GenericDAO<T> {
         try {
             con = connectionFactory.getConnection();
             pstmt = con.prepareStatement(comandoSql);
+            for (int i = 0; i < parametros.length; i++) {
+                pstmt.setObject(i + 1, parametros[i]);
+            }
             rs = pstmt.executeQuery();
             while (rs.next()) {
                 entidades.add(rowMapper.mapRow(rs));
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erro ao executar buscarTodos: " + e.getMessage(), e);
         } finally {
             try {
                 if (rs != null) rs.close();
                 if (pstmt != null) pstmt.close();
                 if (con != null) con.close();
             } catch (SQLException e) {
-                e.printStackTrace();
+                throw new RuntimeException("Erro ao fechar recursos (buscarTodos): " + e.getMessage(), e);
             }
         }
         return entidades;
     }
-    /*
-    Método para buscar um único registro pelo ID ou outros critérios, retornando um objeto do tipo T.
-    Similar ao método save, ele aceita uma consulta SQL e parâmetros que preenchem a consulta.
-    */
+
+    public List<T> buscarTodos(String comandoSql, RowMapper<T> rowMapper) {
+        return buscarTodos(comandoSql, rowMapper, new Object[]{});
+    }
+
     public T buscarPorId(String comandoSql, RowMapper<T> rowMapper, Object... parametros) {
         T entidade = null;
         Connection con = null;
@@ -125,30 +105,16 @@ public class GenericDAO<T> {
                 entidade = rowMapper.mapRow(rs);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erro ao executar buscarPorId: " + e.getMessage(), e);
         } finally {
             try {
                 if (rs != null) rs.close();
                 if (pstmt != null) pstmt.close();
                 if (con != null) con.close();
             } catch (SQLException e) {
-                e.printStackTrace();
+                throw new RuntimeException("Erro ao fechar recursos (buscarPorId): " + e.getMessage(), e);
             }
         }
         return entidade;
     }
 }
-
-/*
-Funcionalidades Reutilização e Flexibilidade: A classe é genérica, permitindo sua reutilização para qualquer tipo de
-entidade. Isso é feito através do uso de genéricos e mapeadores de linha (RowMapper), que isolam o código SQL e a lógica
-de mapeamento dos detalhes de implementação da classe DAO.
-Gerenciamento de Conexão Eficiente: Utilizando ConnectionFactory, a classe GenericoDAO<T> centraliza a gestão da conexão,
-reduzindo a duplicação de código e aumentando a eficiência.
-Segurança de Dados: Ao usar PreparedStatement, a classe minimiza os riscos de injeção de SQL, uma vez que os parâmetros
-são vinculados à consulta de maneira segura.
-Tratamento de Exceções e Recursos: A classe implementa blocos try-catch-finally para garantir que todas as conexões,
-declarações e conjuntos de resultados sejam fechados corretamente, mesmo em caso de erro, evitando vazamentos de recursos.
-Esta classe é um exemplo robusto de como uma DAO genérica pode ser estruturada em Java para facilitar a manutenção,
-reutilização e segurança em aplicações que interagem com bancos de dados.
-*/
