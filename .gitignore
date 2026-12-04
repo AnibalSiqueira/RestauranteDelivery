@@ -1,0 +1,17 @@
+# Build output
+target/
+*.war
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Logs
+log.txt
+
+# Environment files (never commit real .env)
+.env

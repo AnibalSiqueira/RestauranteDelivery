@@ -1,0 +1,21 @@
+# Build output
+target/
+*.war
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Version control
+.git/
+.gitignore
+
+# Environment files
+.env
+
+# Docs
+README.md
