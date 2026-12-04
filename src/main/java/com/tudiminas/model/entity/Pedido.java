@@ -7,7 +7,7 @@ public class Pedido {
     private Integer id_pedido;
     private LocalDateTime data_hora_pedido;
     private String nome_cliente;
-//    private String plataforma_pedido;
+    private String plataforma_pedido;
     private String telefone_cliente;
     private String endereco_entrega;
     private String status_pedido;
@@ -39,13 +39,13 @@ public class Pedido {
         this.nome_cliente = nome_cliente;
     }
 
-//    public String getPlataforma_pedido() {
-//        return plataforma_pedido;
-//    }
-//
-//    public void setPlataforma_pedido(String plataforma_pedido) {
-//        this.plataforma_pedido = plataforma_pedido;
-//    }
+    public String getPlataforma_pedido() {
+        return plataforma_pedido;
+    }
+
+    public void setPlataforma_pedido(String plataforma_pedido) {
+        this.plataforma_pedido = plataforma_pedido;
+    }
 
     public String getTelefone_cliente() {
         return telefone_cliente;

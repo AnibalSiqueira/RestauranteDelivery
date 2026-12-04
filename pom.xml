@@ -30,48 +30,6 @@
             <version>6.1.0</version>
             <scope>provided</scope>
         </dependency>
-
-        <!-- Source: https://mvnrepository.com/artifact/jakarta.servlet.jsp.jstl/jakarta.servlet.jsp.jstl-api -->
-        <dependency>
-            <groupId>jakarta.servlet.jsp.jstl</groupId>
-            <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
-            <version>3.0.2</version>
-            <scope>compile</scope>
-        </dependency>
-
-        <!-- BCrypt para hash de senhas -->
-        <dependency>
-            <groupId>org.mindrot</groupId>
-            <artifactId>jbcrypt</artifactId>
-            <version>0.4</version>
-        </dependency>
-
-        <!-- ===== Relatórios – Abordagem 1: JasperReports ===== -->
-        <dependency>
-            <groupId>net.sf.jasperreports</groupId>
-            <artifactId>jasperreports</artifactId>
-            <version>6.20.0</version>
-        </dependency>
-
-        <!-- ===== Relatórios – Abordagem 3: Apache POI (Excel) ===== -->
-        <dependency>
-            <groupId>org.apache.poi</groupId>
-            <artifactId>poi</artifactId>
-            <version>5.2.3</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.poi</groupId>
-            <artifactId>poi-ooxml</artifactId>
-            <version>5.2.3</version>
-        </dependency>
-
-        <!-- ===== Relatórios – Abordagem 3: iText 7 (PDF) ===== -->
-        <dependency>
-            <groupId>com.itextpdf</groupId>
-            <artifactId>itext7-core</artifactId>
-            <version>7.2.5</version>
-            <type>pom</type>
-        </dependency>
     </dependencies>
     <build>
         <finalName>Restaurante</finalName>
@@ -82,7 +40,7 @@
                 <version>1.10.13</version>
                 <configuration>
                     <container>
-                        <containerId>glassfish7x</containerId>
+                        <containerId>payara</containerId>
                         <type>remote</type>
                     </container>
                     <configuration>
@@ -90,7 +48,6 @@
                         <properties>
                             <cargo.hostname>localhost</cargo.hostname>
                             <cargo.glassfish.admin.port>4848</cargo.glassfish.admin.port>
-<!--                            <glassfish.autodeploy>/opt/glassfish/glassfish/domains/domain1/autodeploy</glassfish.autodeploy>-->
                         </properties>
                     </configuration>
                     <deployables>
@@ -111,11 +68,9 @@
                         <goals><goal>run</goal></goals>
                         <configuration>
                             <target>
-                                <exec executable="cp">
-                                    <arg value="${project.build.directory}/${project.build.finalName}.war"/>
-                                    <arg value="/opt/glassfish/glassfish/domains/domain1/autodeploy/"/>
-                                </exec>
-                                <echo message="Deployed! http://localhost:8080/${project.build.finalName}"/>
+                                <copy file="${project.build.directory}/${project.build.finalName}.war"
+                                      todir="C:\Users\Anibal\Payara Community - 7.2026.4\glassfish\domains\domain1\autodeploy" />
+                                <echo message="Deployed! http://localhost:8080/${project.build.finalName}" />
                             </target>
                         </configuration>
                     </execution>

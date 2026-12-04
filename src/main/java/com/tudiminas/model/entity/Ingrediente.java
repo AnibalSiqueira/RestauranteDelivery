@@ -3,7 +3,7 @@ package com.tudiminas.model.entity;
 public class Ingrediente {
 
     private Integer id_ingrediente;
-    private String nome_ingrediente;
+    private String nome_ingredienet;
     private String unidade_medida;
     private Double estoque_atual;
     private Double estoque_minimo;
@@ -17,12 +17,12 @@ public class Ingrediente {
         this.id_ingrediente = id_ingrediente;
     }
 
-    public String getNome_ingrediente() {
-        return nome_ingrediente;
+    public String getNome_ingredienet() {
+        return nome_ingredienet;
     }
 
-    public void setNome_ingrediente(String nome_ingrediente) {
-        this.nome_ingrediente = nome_ingrediente;
+    public void setNome_ingredienet(String nome_ingredienet) {
+        this.nome_ingredienet = nome_ingredienet;
     }
 
     public String getUnidade_medida() {

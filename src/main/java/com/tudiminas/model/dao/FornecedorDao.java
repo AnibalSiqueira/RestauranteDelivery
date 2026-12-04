@@ -8,28 +8,28 @@ import java.util.List;
 public class FornecedorDao extends GenericDAO<Fornecedor> {
 
     public void salvarFornecedor(Fornecedor objFornecedor) {
-        String sql = "INSERT INTO tb_fornecedores(cnpj_fornecedor, razao_social_fornecedor, nome_fantasia_fornecedor, endereco_fornecedor, telefone_fornecedor, email_fornecedor, ativo) VALUES(?,?,?,?,?,?,?)";
-        this.save(sql, objFornecedor.getCnpj_fornecedor(), objFornecedor.getRazao_social_fornecedor(), objFornecedor.getNome_fantasia_fornecedor(), objFornecedor.getEndereco_fornecedor(), objFornecedor.getTelefone_fornecedor(), objFornecedor.getEmail_fornecedor(), objFornecedor.getAtivo());
+        String sql = "INSERT INTO tb_fornecedor(cnpj_fornecedor, razao_social_fornecedor, nome_fantasia_fornecedor, endereco_fornecedor, telefone_fornecedor, email_fornecedor) VALUES(?,?,?,?,?,?)";
+        this.save(sql, new Object[]{objFornecedor.getCnpj_fornecedor(), objFornecedor.getRazao_social_fornecedor(), objFornecedor.getNome_fantasia_fornecedor(), objFornecedor.getEndereco_fornecedor(), objFornecedor.getTelefone_fornecedor(), objFornecedor.getEmail_fornecedor()});
     }
 
     public void alterarFornecedor(Fornecedor objFornecedor) {
-        String sql = "UPDATE tb_fornecedores SET cnpj_fornecedor=?, razao_social_fornecedor=?, nome_fantasia_fornecedor=?, endereco_fornecedor=?, telefone_fornecedor=?, email_fornecedor=?, ativo=? WHERE id_fornecedor=?";
-        this.save(sql, objFornecedor.getCnpj_fornecedor(), objFornecedor.getRazao_social_fornecedor(), objFornecedor.getNome_fantasia_fornecedor(), objFornecedor.getEndereco_fornecedor(), objFornecedor.getTelefone_fornecedor(), objFornecedor.getEmail_fornecedor(), objFornecedor.getAtivo(), objFornecedor.getId_fornecedor());
+        String sql = "UPDATE tb_fornecedor cnpj_fornecedor=?, razao_social_fornecedor=?, nome_fantasia_fornecedor=?, endereco_fornecedor=?, telefone_fornecedor=?, email_fornecedor=? WHERE id_fornecedor=?";
+        this.save(sql, new Object[]{objFornecedor.getCnpj_fornecedor(), objFornecedor.getRazao_social_fornecedor(), objFornecedor.getNome_fantasia_fornecedor(), objFornecedor.getEndereco_fornecedor(), objFornecedor.getTelefone_fornecedor(), objFornecedor.getEmail_fornecedor(), objFornecedor.getId_fornecedor()});
     }
 
     public void excluirFornecedor(Fornecedor objFornecedor) {
-        String sql = "DELETE FROM tb_fornecedores WHERE id_fornecedor=?";
-        this.save(sql, objFornecedor.getId_fornecedor());
+        String sql = "DELETE FROM tb_fornecedor WHERE id_fornecedor=?";
+        this.save(sql, new Object[]{objFornecedor.getId_fornecedor()});
     }
 
     public Fornecedor buscarFornecedorPorId(int id) {
-        String sql = "SELECT * FROM tb_fornecedores WHERE id_fornecedor=?";
-        return (Fornecedor) this.buscarPorId(sql, new FornecedorRowMapper(), id);
+        String sql = "SELECT * FROM tb_fornecedor WHERE id_fornecedor=?";
+        return (Fornecedor) this.buscarPorId(sql, new FornecedorRowMapper(), new Object[]{id});
     }
 
     public List<Fornecedor>
     buscarTodosFornecedores() {
-        String sql = "SELECT * FROM tb_fornecedores";
+        String sql = "SELECT * FROM tb_fornecedor";
         return this.buscarTodos(sql, new FornecedorRowMapper());
     }
 
